@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>点检与抽检小应用 · KMQCMP</title>
+<link rel="stylesheet" href="../assets/miniapp.css" />
+</head>
+<body>
+<header class="top">
+  <div class="top-inner">
+    <div class="brand">
+      <span class="glyph">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6"/><path d="M15.5 15.5L20 20"/><path d="M8.5 11l1.8 1.8 3.2-3.2"/></svg>
+      </span>
+      <div>
+        <h1>点检与抽检小应用</h1>
+        <p>广州公司 · 江岚（质控主管）· v1.6.0 · 入向 7 个接口 · 出向 2 个能力</p>
+      </div>
+    </div>
+    <nav class="tabs" id="tabs">
+      <button class="tab is-active" data-tab="today">今日任务</button>
+      <button class="tab" data-tab="plan">抽检计划</button>
+      <button class="tab" data-tab="issue">异常记录</button>
+      <button class="tab" data-tab="stat">统计</button>
+      <button class="tab" data-tab="api">接口依赖</button>
+    </nav>
+    <a class="back-link" href="/overview/market">← 返回应用广场</a>
+  </div>
+</header>
+
+<main>
+  <!-- ================= 今日任务 ================= -->
+  <section class="panel is-active" id="panel-today">
+    <div class="kpis">
+      <div class="kpi"><div class="k-label">今日点检项</div><div class="k-value" id="kpi-total">12<small>项</small></div><div class="k-note">临床生化专业组 · 12-24</div></div>
+      <div class="kpi ok"><div class="k-label">已完成</div><div class="k-value" id="kpi-done">6<small>项</small></div><div class="k-note">含 2 项自动取数核对</div></div>
+      <div class="kpi warn"><div class="k-label">待完成</div><div class="k-value" id="kpi-todo">6<small>项</small></div><div class="k-note">下班前 17:30 前完成</div></div>
+      <div class="kpi bad"><div class="k-label">今日新增异常</div><div class="k-value">2<small>项</small></div><div class="k-note">1 项已转整改 · 1 项待处置</div></div>
+    </div>
+
+    <div class="grid c2">
+      <div class="card">
+        <h2>今日点检任务 <span class="sub">临床生化 · 点击任意一条填写点检结果</span></h2>
+        <ul class="tasklist" id="tasklist"></ul>
+      </div>
+      <div>
+        <div class="card" style="margin-bottom:14px">
+          <h2>今日抽检快照 <span class="sub">12-24</span></h2>
+          <div class="rowbar"><span>计划抽检</span><div class="bar"><i style="width:100%"></i></div><span class="rb-val">6 份</span></div>
+          <div class="rowbar"><span>已完成抽检</span><div class="bar"><i style="width:66%"></i></div><span class="rb-val">4 份</span></div>
+          <div class="rowbar"><span>抽检合格</span><div class="bar"><i style="width:100%"></i></div><span class="rb-val">4 / 4</span></div>
+          <p class="note" style="margin-top:8px">抽检命中异常将自动生成异常记录，并可一键转入「审核与整改（CAPA）小应用」的整改闭环。</p>
+        </div>
+        <div class="card">
+          <h2>点检规则提示</h2>
+          <div class="insight">
+            <strong>频次由规则自动派生</strong>
+            <p>每班次 / 每日 / 每周 / 每月四档频次按专业组与仪器类型自动生成任务，节假日后首个工作日自动补派。</p>
+          </div>
+          <div class="insight">
+            <strong>异常自动升级</strong>
+            <p>同一检查项连续 2 次判异常或超期未完成，自动升级为「关注项」并推送至质控主管。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 抽检计划 ================= -->
+  <section class="panel" id="panel-plan">
+    <div class="card">
+      <h2>抽检计划 <span class="sub">共 4 个在执行计划 · 集团质量管理部审定</span></h2>
+      <div class="tbl-wrap">
+        <table class="tbl">
+          <thead>
+            <tr><th>计划编号</th><th>抽检类型</th><th>抽检项目</th><th class="num">样本数</th><th>频次</th><th>下次执行</th><th>负责人</th><th>状态</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="nowrap">CJ-2026-1201</td>
+              <td>室内质控盲样</td>
+              <td>葡萄糖、肌酐、尿酸</td>
+              <td class="num">6</td>
+              <td class="nowrap">每周一</td>
+              <td class="nowrap">12-28</td>
+              <td>江岚</td>
+              <td><span class="tag ok">已完成</span></td>
+            </tr>
+            <tr>
+              <td class="nowrap">CJ-2026-1202</td>
+              <td>留样再测</td>
+              <td>糖化血红蛋白</td>
+              <td class="num">4</td>
+              <td class="nowrap">每月</td>
+              <td class="nowrap">12-30</td>
+              <td>罗敏</td>
+              <td><span class="tag warn">待执行</span></td>
+            </tr>
+            <tr>
+              <td class="nowrap">CJ-2026-1203</td>
+              <td>双人比对</td>
+              <td>血常规（WBC、RBC、PLT）</td>
+              <td class="num">8</td>
+              <td class="nowrap">每月</td>
+              <td class="nowrap">12-31</td>
+              <td>江岚</td>
+              <td><span class="tag warn">待执行</span></td>
+            </tr>
+            <tr>
+              <td class="nowrap">CJ-2026-1204</td>
+              <td>仪器间比对</td>
+              <td>肌钙蛋白 I（AU5800-01 / -03）</td>
+              <td class="num">4</td>
+              <td class="nowrap">每季度</td>
+              <td class="nowrap">2027-01-06</td>
+              <td>罗敏</td>
+              <td><span class="tag muted">待排期</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note" style="margin-top:10px">抽检结果自动回写至「质量指标管理小应用」的抽检合格率指标；同一样本重复抽检不合格时触发复检流程。</p>
+    </div>
+  </section>
+
+  <!-- ================= 异常记录 ================= -->
+  <section class="panel" id="panel-issue">
+    <div class="card">
+      <h2>异常记录 <span class="sub">点检 / 抽检发现的问题，一键转入整改闭环</span></h2>
+      <div class="tbl-wrap">
+        <table class="tbl" id="issue-table">
+          <thead>
+            <tr><th>异常编号</th><th>来源</th><th>发现时间</th><th>专业组</th><th>异常描述</th><th>处置状态</th><th>操作</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="nowrap">YC-2026-1201</td>
+              <td>点检</td>
+              <td class="nowrap">12-24 08:40</td>
+              <td>临床生化</td>
+              <td>2 号试剂冰箱温度 6.8℃ 超出上限（标准 2~8℃ 内波动 ≤ 2℃）</td>
+              <td><span class="tag warn">待处置</span></td>
+              <td><button class="btn primary sm js-transfer" data-id="YC-2026-1201">转整改闭环</button></td>
+            </tr>
+            <tr>
+              <td class="nowrap">YC-2026-1202</td>
+              <td>抽检</td>
+              <td class="nowrap">12-23 15:10</td>
+              <td>临床免疫</td>
+              <td>糖化血红蛋白留样再测偏差 8.6%，超出允许偏差（±6%）</td>
+              <td><span class="tag info">整改中 · CAPA-2026-019</span></td>
+              <td><button class="btn ghost sm" disabled>已转整改</button></td>
+            </tr>
+            <tr>
+              <td class="nowrap">YC-2026-1203</td>
+              <td>抽检</td>
+              <td class="nowrap">12-22 09:30</td>
+              <td>临床血液</td>
+              <td>血常规试剂新批号启用后质控偏移（L2 偏移 1.8 SD）</td>
+              <td><span class="tag ok">已关闭</span></td>
+              <td><button class="btn ghost sm" disabled>已关闭</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 统计 ================= -->
+  <section class="panel" id="panel-stat">
+    <div class="kpis">
+      <div class="kpi ok"><div class="k-label">本月点检完成率</div><div class="k-value">98.6<small>%</small></div><div class="k-note">1,268 项中完成 1,250 项</div></div>
+      <div class="kpi"><div class="k-label">本月抽检</div><div class="k-value">86<small>份</small></div><div class="k-note">合格 84 份 · 合格率 97.7%</div></div>
+      <div class="kpi warn"><div class="k-label">发现异常</div><div class="k-value">14<small>项</small></div><div class="k-note">已转整改 12 项 · 关单 11 项</div></div>
+      <div class="kpi"><div class="k-label">按期整改率</div><div class="k-value">91.7<small>%</small></div><div class="k-note">平均关闭周期 4.2 天</div></div>
+    </div>
+    <div class="grid c2e">
+      <div class="card">
+        <h2>本月点检完成率（按专业组）</h2>
+        <div class="rowbar"><span>临床生化</span><div class="bar"><i style="width:100%"></i></div><span class="rb-val">100%</span></div>
+        <div class="rowbar"><span>临床免疫</span><div class="bar"><i style="width:96%"></i></div><span class="rb-val">96%</span></div>
+        <div class="rowbar"><span>临床分子</span><div class="bar"><i style="width:94%"></i></div><span class="rb-val">94%</span></div>
+        <div class="rowbar"><span>临床血液</span><div class="bar"><i style="width:91%"></i></div><span class="rb-val">91%</span></div>
+        <div class="rowbar"><span>临床微生物</span><div class="bar warn"><i style="width:89%"></i></div><span class="rb-val">89%</span></div>
+      </div>
+      <div class="card">
+        <h2>异常去向</h2>
+        <div class="rowbar"><span>转整改闭环</span><div class="bar"><i style="width:86%"></i></div><span class="rb-val">12 项</span></div>
+        <div class="rowbar"><span>现场纠正关闭</span><div class="bar"><i style="width:14%"></i></div><span class="rb-val">2 项</span></div>
+        <p class="note" style="margin-top:8px">异常向「审核与整改（CAPA）小应用」推送，由该应用统一跟踪原因分析、整改与验证关闭，关闭结果回写本应用。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 接口依赖 ================= -->
+  <section class="panel" id="panel-api">
+    <div class="kpis">
+      <div class="kpi"><div class="k-label">入向接口（调用外部系统）</div><div class="k-value">7<small>个</small></div><div class="k-note">LIS · 设备 · 供应链 · 北森</div></div>
+      <div class="kpi ok"><div class="k-label">出向能力接口（开放给平台）</div><div class="k-value">2<small>个</small></div><div class="k-note">点检记录、抽检结果</div></div>
+      <div class="kpi"><div class="k-label">出向接口本月被调用</div><div class="k-value">2.4 万<small>次</small></div><div class="k-note">点检记录 1.56 万 · 抽检结果 0.86 万</div></div>
+      <div class="kpi warn"><div class="k-label">今日网关调用</div><div class="k-value">3,240<small>次</small></div><div class="k-note">成功率 99.96% · 平均 62 ms</div></div>
+    </div>
+
+    <div class="card" style="margin-bottom:14px">
+      <h2>我调用的数据接口（入向） <span class="sub">经平台网关代理访问，不直连生产系统 · 按最小范围授权</span></h2>
+      <div class="tbl-wrap">
+        <table class="tbl">
+          <thead>
+            <tr><th>接口</th><th>来源系统</th><th>在本小应用里的用途</th><th>授权范围</th><th>状态</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="nowrap"><code class="iface">QC_RESULT_QUERY</code><small>质控结果查询</small></td><td class="nowrap">LIS 质控模块</td><td class="iface-purpose">点检项自动取数核对（靶值 / 测值 / 规则判定）</td><td class="nowrap">广州公司 · 中心实验室</td><td><span class="tag ok">已授权</span></td></tr>
+            <tr><td class="nowrap"><code class="iface">QC_ANOMALY_LIST</code><small>质控异常记录查询</small></td><td class="nowrap">LIS 质控模块</td><td class="iface-purpose">异常记录生成与历史比对</td><td class="nowrap">广州公司 · 中心实验室</td><td><span class="tag ok">已授权</span></td></tr>
+            <tr><td class="nowrap"><code class="iface">QC_RULE_GET</code><small>质控规则配置查询</small></td><td class="nowrap">LIS 质控模块</td><td class="iface-purpose">点检频次派生与规则提示</td><td class="nowrap">广州公司 · 中心实验室</td><td><span class="tag ok">已授权</span></td></tr>
+            <tr><td class="nowrap"><code class="iface">CALIBRATION_DUE_LIST</code><small>设备校准到期清单</small></td><td class="nowrap">设备管理平台</td><td class="iface-purpose">计量器具校准到期核查</td><td class="nowrap">广州公司 · 中心实验室</td><td><span class="tag ok">已授权</span></td></tr>
+            <tr><td class="nowrap"><code class="iface">MAINTENANCE_ORDER_GET</code><small>仪器维保工单查询</small></td><td class="nowrap">设备管理平台</td><td class="iface-purpose">日保养 / 维修工单完成情况核对</td><td class="nowrap">广州公司 · 中心实验室</td><td><span class="tag ok">已授权</span></td></tr>
+            <tr><td class="nowrap"><code class="iface">MATERIAL_LOT_TRACE_GET</code><small>物料批次与效期追溯</small></td><td class="nowrap">供应链协同平台</td><td class="iface-purpose">质控品 / 试剂复溶效期与在库批次核查</td><td class="nowrap">广州公司 · 中心实验室</td><td><span class="tag ok">已授权</span></td></tr>
+            <tr><td class="nowrap"><code class="iface">STAFF_CERT_EXPIRE_LIST</code><small>岗位证书到期清单</small></td><td class="nowrap">北森人力与培训系统</td><td class="iface-purpose">点检员上岗证到期提醒</td><td class="nowrap">广州公司 · 中心实验室</td><td><span class="tag ok">已授权</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note" style="margin-top:10px">入向 7 个接口覆盖 LIS 质控、设备、供应链与北森人力；抽检与点检共用一套授权，异常通过出向接口推给 CAPA 闭环。</p>
+    </div>
+
+    <div class="grid c2">
+      <div class="card">
+        <h2>我提供的能力接口（出向） <span class="sub">其他小应用经网关按授权调用</span></h2>
+        <div class="tbl-wrap">
+          <table class="tbl">
+            <thead>
+              <tr><th>能力接口</th><th>开放的能力</th><th>消费小应用</th><th>敏感度</th><th class="num">月调用</th></tr>
+            </thead>
+            <tbody>
+            <tr><td class="nowrap"><code class="iface">INSPECTION_RECORD_QUERY</code><small>点检记录查询</small></td><td class="iface-desc">返回每日点检执行结果、异常标记、执行人与检查时间</td><td class="iface-cons">审核与整改（CAPA）、质量指标管理、质量智能体</td><td><span class="tag ok">低敏</span></td><td class="num">15,600</td></tr>
+            <tr><td class="nowrap"><code class="iface">SPOT_CHECK_RESULT_GET</code><small>抽检结果与合格率查询</small></td><td class="iface-desc">返回抽检 / 双人比对 / 仪器间比对结果与合格率</td><td class="iface-cons">审核与整改（CAPA）、质量成本（COQ）、质量指标管理、质量智能体</td><td><span class="tag ok">低敏</span></td><td class="num">8,600</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note" style="margin-top:10px">抽检规则、频次派生、异常升级逻辑都在本小应用内；「抽检合格率」等结论由本小应用计算后经出向接口提供，其他小应用直接引用。</p>
+      </div>
+      <div class="card">
+        <h2>接口治理说明 <span class="sub">平台只做连接与治理</span></h2>
+        <div class="insight">
+          <strong>核心规则与闭环逻辑在本小应用</strong>
+          <p>业务规则、判定算法、闭环流程与数据模型都由本小应用自持；出向接口只读返回产出的结论、事件与统计结果，不复制逻辑。</p>
+        </div>
+        <div class="insight">
+          <strong>入向不直连、出向走网关</strong>
+          <p>入向数据由平台网关代理并脱敏；出向能力经网关鉴权与限流。一应用一授权，到期自动回收，调用全量留痕。</p>
+        </div>
+        <div class="insight amber">
+          <strong>敏感字段默认脱敏</strong>
+          <p>人员、金额等敏感字段按审批范围返回脱敏值；原始值不落开发环境，默认不进入大模型上下文。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- 点检项抽屉 -->
+<div class="drawer-mask" id="mask"></div>
+<aside class="drawer" id="drawer" aria-hidden="true">
+  <header>
+    <div>
+      <h3 id="d-title">点检项</h3>
+      <small id="d-meta"></small>
+    </div>
+    <button class="ico-btn" id="d-close" aria-label="关闭">×</button>
+  </header>
+  <div class="body">
+    <div class="field-box">
+      <h4>检查标准</h4>
+      <p id="d-std"></p>
+    </div>
+    <div class="field-box">
+      <h4>实测值 / 记录</h4>
+      <input id="d-value" type="text" placeholder="请输入实测值或检查结论" style="width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:8px;font-size:13.5px" />
+      <div class="opt-row" id="d-opts">
+        <button type="button" class="opt is-active" data-res="正常">正常</button>
+        <button type="button" class="opt" data-res="异常">异常</button>
+      </div>
+      <p class="note" style="margin-top:8px">判为「异常」时将生成异常记录，可在「异常记录」中一键转整改闭环。</p>
+    </div>
+    <div class="field-box">
+      <h4>备注</h4>
+      <textarea id="d-remark" rows="3" placeholder="补充说明（可选）" style="width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:8px;font-size:13.5px;resize:vertical"></textarea>
+    </div>
+  </div>
+  <footer>
+    <button class="btn ghost" id="d-cancel">取消</button>
+    <button class="btn primary" id="d-submit">提交并完成</button>
+  </footer>
+</aside>
+
+<script>
+// ---------- Tab 切换 ----------
+document.getElementById('tabs').addEventListener('click', (e) => {
+  const t = e.target.closest('.tab'); if (!t) return;
+  document.querySelectorAll('.tab').forEach((x) => x.classList.toggle('is-active', x === t));
+  document.querySelectorAll('.panel').forEach((p) => p.classList.toggle('is-active', p.id === 'panel-' + t.dataset.tab));
+});
+
+// ---------- 今日点检任务 ----------
+const TASKS = [
+  { id: 'D-01', name: '冰箱 2 号温度记录（2~8℃）', freq: '每班次', owner: '江岚', std: '实测温度应在 2~8℃ 范围内，并核对报警器与温度计校准标识。', value: '4.2℃', res: '正常', done: true, time: '09:10' },
+  { id: 'D-02', name: '离心机转速核查（4000 rpm）', freq: '每日', owner: '罗敏', std: '转速偏差应在 ±5% 以内（3800~4200 rpm），定时器误差 ≤ 5%。', value: '3,978 rpm', res: '正常', done: true, time: '08:35' },
+  { id: 'D-03', name: '水浴箱温度记录（37℃）', freq: '每班次', owner: '罗敏', std: '实测温度应在 37±0.5℃ 范围内，液面需覆盖加热管。', value: '36.9℃', res: '正常', done: true, time: '08:42' },
+  { id: 'D-04', name: '质控品复溶与效期检查', freq: '每日', owner: '江岚', std: '复溶后质控品效期、保存条件符合说明书；3 个批号均在效期内。', value: '3 个批号在效期内', res: '正常', done: true, time: '08:50' },
+  { id: 'D-05', name: '质控上机前核对（L1 / L2）', freq: '每班次', owner: '江岚', std: 'L1、L2 水平质控品已上机，靶值与批号与质控计划一致。', value: '已核对', res: '正常', done: true, time: '09:05' },
+  { id: 'D-06', name: '试剂开瓶效期检查', freq: '每日', owner: '罗敏', std: '在机试剂均在开瓶效期内，无过期或标签缺失。', value: '无过期试剂', res: '正常', done: true, time: '09:18' },
+  { id: 'D-07', name: 'AU5800-03 日保养', freq: '每工作日', owner: '江岚', std: '清洗样本针与试剂针、检查比色杯空白，记录保养日志。', value: '', res: '正常', done: false, time: '' },
+  { id: 'D-08', name: '比色杯空白测定', freq: '每日', owner: '罗敏', std: '340 nm 各杯空白 ≤ 0.020，超标杯位需更换。', value: '', res: '正常', done: false, time: '' },
+  { id: 'D-09', name: '样本针携带污染评估', freq: '每周一', owner: '江岚', std: '高值后测低值项目，携带污染 ≤ 1%；超限时执行加强清洗。', value: '', res: '正常', done: false, time: '' },
+  { id: 'D-10', name: '废液桶更换与记录', freq: '每班次', owner: '罗敏', std: '废液桶液位 ≤ 80%，更换后记录时间与责任人。', value: '', res: '正常', done: false, time: '' },
+  { id: 'D-11', name: '恒温培养箱温度记录（36±1℃）', freq: '每班次', owner: '罗敏', std: '温度在 35~37℃ 范围内，温度计在校准有效期内。', value: '', res: '正常', done: false, time: '' },
+  { id: 'D-12', name: '危急值报告登记核查', freq: '每日', owner: '江岚', std: '当日危急值报告均已登记，通知时间与接收人完整。', value: '', res: '正常', done: false, time: '' }
+];
+
+const listEl = document.getElementById('tasklist');
+const mask = document.getElementById('mask');
+const drawer = document.getElementById('drawer');
+let currentId = null;
+let currentRes = '正常';
+
+function renderTasks() {
+  listEl.innerHTML = TASKS.map((t) => `
+    <li class="task ${t.done ? 'done' : ''}" data-id="${t.id}">
+      <span class="chk"></span>
+      <span class="t-main">
+        <strong>${t.name}</strong>
+        <small>${t.freq} · 负责人 ${t.owner}${t.done ? ' · ' + t.time + ' ' + t.res + (t.value ? '（' + t.value + '）' : '') : ''}</small>
+      </span>
+      <span class="tag ${t.done ? 'ok' : 'warn'}">${t.done ? '已完成' : '待完成'}</span>
+    </li>`).join('');
+  const done = TASKS.filter((t) => t.done).length;
+  document.getElementById('kpi-total').innerHTML = TASKS.length + '<small>项</small>';
+  document.getElementById('kpi-done').innerHTML = done + '<small>项</small>';
+  document.getElementById('kpi-todo').innerHTML = (TASKS.length - done) + '<small>项</small>';
+}
+
+listEl.addEventListener('click', (e) => {
+  const li = e.target.closest('.task'); if (!li) return;
+  const t = TASKS.find((x) => x.id === li.dataset.id); if (!t) return;
+  currentId = t.id; currentRes = t.res || '正常';
+  document.getElementById('d-title').textContent = t.name;
+  document.getElementById('d-meta').textContent = `${t.freq} · 负责人 ${t.owner}${t.done ? ' · 已完成 ' + t.time : ''}`;
+  document.getElementById('d-std').textContent = t.std;
+  document.getElementById('d-value').value = t.value || '';
+  document.getElementById('d-remark').value = '';
+  document.querySelectorAll('#d-opts .opt').forEach((b) => b.classList.toggle('is-active', b.dataset.res === currentRes));
+  drawer.classList.add('open'); mask.classList.add('open');
+});
+
+document.getElementById('d-opts').addEventListener('click', (e) => {
+  const b = e.target.closest('.opt'); if (!b) return;
+  currentRes = b.dataset.res;
+  document.querySelectorAll('#d-opts .opt').forEach((x) => x.classList.toggle('is-active', x === b));
+});
+
+function closeDrawer() { drawer.classList.remove('open'); mask.classList.remove('open'); }
+document.getElementById('d-close').onclick = closeDrawer;
+document.getElementById('d-cancel').onclick = closeDrawer;
+mask.onclick = closeDrawer;
+
+document.getElementById('d-submit').onclick = () => {
+  const t = TASKS.find((x) => x.id === currentId); if (!t) return;
+  const v = document.getElementById('d-value').value.trim();
+  if (!v) { document.getElementById('d-value').focus(); return; }
+  t.value = v; t.res = currentRes; t.done = true; t.time = '10:26';
+  closeDrawer();
+  renderTasks();
+};
+
+// ---------- 异常转整改 ----------
+document.querySelectorAll('.js-transfer').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const td = btn.closest('tr').children[5];
+    td.innerHTML = '<span class="tag info">整改中 · CAPA-2026-023</span>';
+    btn.disabled = true; btn.classList.remove('primary'); btn.classList.add('ghost');
+    btn.textContent = '已转整改';
+  });
+});
+
+renderTasks();
+</script>
+</body>
+</html>

@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>质量成本（COQ）小应用 · KMQCMP</title>
+<link rel="stylesheet" href="../assets/miniapp.css" />
+</head>
+<body>
+<header class="top">
+  <div class="top-inner">
+    <div class="brand">
+      <span class="glyph">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V4"/><path d="M4 20h16"/><path d="M8 16v-5M13 16V7M18 16v-3"/></svg>
+      </span>
+      <div>
+        <h1>质量成本（COQ）小应用</h1>
+        <p>深圳公司 · 沈宁（质量主管）· v1.2.0 · 入向 4 个接口 · 出向 2 个能力</p>
+      </div>
+    </div>
+    <nav class="tabs" id="tabs">
+      <button class="tab is-active" data-tab="overview">成本总览</button>
+      <button class="tab" data-tab="detail">归集明细</button>
+      <button class="tab" data-tab="trend">趋势与结构</button>
+      <button class="tab" data-tab="insight">归因洞察</button>
+      <button class="tab" data-tab="api">接口依赖</button>
+    </nav>
+    <a class="back-link" href="/overview/market">← 返回应用广场</a>
+  </div>
+</header>
+
+<main>
+  <!-- ================= 成本总览 ================= -->
+  <section class="panel is-active" id="panel-overview">
+    <div class="kpis">
+      <div class="kpi"><div class="k-label">本月质量成本（COQ）</div><div class="k-value">86.4<small>万元</small></div><div class="k-note">环比 +4.2%（上月 82.9 万）</div></div>
+      <div class="kpi"><div class="k-label">占营业收入</div><div class="k-value">1.21<small>%</small></div><div class="k-note">参考区间 0.8% ~ 1.5%</div></div>
+      <div class="kpi warn"><div class="k-label">失败成本占比</div><div class="k-value">60.2<small>%</small></div><div class="k-note">内部失败 38.7% + 外部失败 21.5%</div></div>
+      <div class="kpi ok"><div class="k-label">预防投入</div><div class="k-value">12.8<small>万元</small></div><div class="k-note">环比 +18.3% · 占比 14.8%</div></div>
+    </div>
+
+    <div class="grid c2">
+      <div class="card">
+        <h2>四类质量成本结构 <span class="sub">12 月 · 合计 86.4 万元</span></h2>
+        <div class="rowbar"><span>预防成本</span><div class="bar"><i style="width:14.8%"></i></div><span class="rb-val">12.8 万 · 14.8%</span></div>
+        <div class="rowbar"><span>鉴定成本</span><div class="bar"><i style="width:25%"></i></div><span class="rb-val">21.6 万 · 25.0%</span></div>
+        <div class="rowbar"><span>内部失败</span><div class="bar bad"><i style="width:38.7%"></i></div><span class="rb-val">33.4 万 · 38.7%</span></div>
+        <div class="rowbar"><span>外部失败</span><div class="bar bad"><i style="width:21.5%"></i></div><span class="rb-val">18.6 万 · 21.5%</span></div>
+        <p class="note" style="margin-top:10px">口径：预防 + 鉴定为「质量投入」，内部失败 + 外部失败为「质量损失」。取数来自 LIS 重抽重采、标本不合格统计、供应协同、设备平台与财务台账，可追溯到每条明细。</p>
+      </div>
+      <div class="card">
+        <h2>本月关注</h2>
+        <div class="insight amber">
+          <strong>复检成本环比 +12%</strong>
+          <p>生化 3 号机本月质控失控 4 次、故障停机 2 次，带来复测与重抽 16.0 万元。</p>
+        </div>
+        <div class="insight amber">
+          <strong>外部失败 18.6 万，集中 2 家客户</strong>
+          <p>客户重送复检与报告延迟相关，合计 10.9 万元，建议与 TAT 指标联动排查。</p>
+        </div>
+        <div class="insight">
+          <strong>预防投入见效</strong>
+          <p>近 6 个月每 1 元预防投入对应减少 2.6 元失败成本，培训与流程改造是主要贡献项。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 归集明细 ================= -->
+  <section class="panel" id="panel-detail">
+    <div class="card">
+      <h2>归集明细 <span class="sub" id="detail-count">共 11 条 · 合计 86.4 万元</span></h2>
+      <div class="chips" id="detail-chips">
+        <button class="chip is-active" data-cat="全部">全部</button>
+        <button class="chip" data-cat="预防">预防成本</button>
+        <button class="chip" data-cat="鉴定">鉴定成本</button>
+        <button class="chip" data-cat="内部失败">内部失败</button>
+        <button class="chip" data-cat="外部失败">外部失败</button>
+      </div>
+      <div class="tbl-wrap">
+        <table class="tbl" id="detail-table">
+          <thead>
+            <tr><th>日期</th><th>类别</th><th>明细项</th><th>数据来源</th><th class="num">金额（万元）</th><th>说明</th></tr>
+          </thead>
+          <tbody>
+            <tr data-cat="内部失败"><td class="nowrap">12-23</td><td><span class="tag bad">内部失败</span></td><td>标本重抽重采</td><td>LIS · 自动取数</td><td class="num">6.2</td><td>标本量不足 / 溶血导致重采</td></tr>
+            <tr data-cat="内部失败"><td class="nowrap">12-22</td><td><span class="tag bad">内部失败</span></td><td>复检（复测）</td><td>LIS · 自动取数</td><td class="num">9.8</td><td>质控偏移引起的复测</td></tr>
+            <tr data-cat="外部失败"><td class="nowrap">12-20</td><td><span class="tag bad">外部失败</span></td><td>投诉处理与赔付</td><td>手工填报</td><td class="num">4.6</td><td>报告延迟投诉 2 起</td></tr>
+            <tr data-cat="预防"><td class="nowrap">12-18</td><td><span class="tag ok">预防</span></td><td>人员培训与考核</td><td>人力系统</td><td class="num">5.2</td><td>新员工上岗培训与考核</td></tr>
+            <tr data-cat="鉴定"><td class="nowrap">12-15</td><td><span class="tag teal">鉴定</span></td><td>室内质控品消耗</td><td>供应协同平台</td><td class="num">8.4</td><td>质控品领用</td></tr>
+            <tr data-cat="鉴定"><td class="nowrap">12-12</td><td><span class="tag teal">鉴定</span></td><td>仪器校准与维保</td><td>设备管理平台</td><td class="num">7.9</td><td>季度校准与维保</td></tr>
+            <tr data-cat="外部失败"><td class="nowrap">12-10</td><td><span class="tag bad">外部失败</span></td><td>报告差错更正</td><td>手工填报</td><td class="num">3.1</td><td>报告笔误更正与沟通</td></tr>
+            <tr data-cat="预防"><td class="nowrap">12-08</td><td><span class="tag ok">预防</span></td><td>流程信息化改造</td><td>项目台账</td><td class="num">7.6</td><td>质控流程线上化改造</td></tr>
+            <tr data-cat="内部失败"><td class="nowrap">12-06</td><td><span class="tag bad">内部失败</span></td><td>仪器故障停机损失</td><td>手工填报</td><td class="num">17.4</td><td>生化 3 号机 2 次故障停机</td></tr>
+            <tr data-cat="鉴定"><td class="nowrap">12-05</td><td><span class="tag teal">鉴定</span></td><td>室间质评与比对费用</td><td>财务系统</td><td class="num">5.3</td><td>EQA 参评与集团比对</td></tr>
+            <tr data-cat="外部失败"><td class="nowrap">12-04</td><td><span class="tag bad">外部失败</span></td><td>客户重送复检与赔偿</td><td>财务系统</td><td class="num">10.9</td><td>4 家客户重送复检</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note" style="margin-top:10px">明细金额按四舍五入保留 1 位小数；合计与四类结构保持一致（12.8 + 21.6 + 33.4 + 18.6 = 86.4 万元）。</p>
+    </div>
+  </section>
+
+  <!-- ================= 趋势与结构 ================= -->
+  <section class="panel" id="panel-trend">
+    <div class="grid c2e">
+      <div class="card">
+        <h2>近 6 个月质量成本趋势 <span class="sub">单位：万元</span></h2>
+        <div class="vchart">
+          <div class="vbar"><span class="val">79.2</span><div class="col" style="height:88%"></div><span>7 月</span></div>
+          <div class="vbar"><span class="val">81.5</span><div class="col" style="height:90%"></div><span>8 月</span></div>
+          <div class="vbar"><span class="val">84.0</span><div class="col" style="height:93%"></div><span>9 月</span></div>
+          <div class="vbar"><span class="val">82.1</span><div class="col" style="height:91%"></div><span>10 月</span></div>
+          <div class="vbar"><span class="val">82.9</span><div class="col" style="height:92%"></div><span>11 月</span></div>
+          <div class="vbar hot"><span class="val">86.4</span><div class="col" style="height:96%"></div><span>12 月</span></div>
+        </div>
+        <p class="note" style="margin-top:6px">12 月环比 +4.2%，主要来自内部失败（故障停机损失 17.4 万）与外部失败（客户重送复检 10.9 万）。</p>
+      </div>
+      <div class="card">
+        <h2>结构变化 <span class="sub">近 3 个月</span></h2>
+        <div class="rowbar"><span>预防占比</span><div class="bar"><i style="width:14.8%"></i></div><span class="rb-val">14.8%</span></div>
+        <div class="rowbar"><span>鉴定占比</span><div class="bar"><i style="width:25%"></i></div><span class="rb-val">25.0%</span></div>
+        <div class="rowbar"><span>内部失败</span><div class="bar bad"><i style="width:38.7%"></i></div><span class="rb-val">38.7%</span></div>
+        <div class="rowbar"><span>外部失败</span><div class="bar bad"><i style="width:21.5%"></i></div><span class="rb-val">21.5%</span></div>
+        <p class="note" style="margin-top:10px">失败成本占比 60.2%，高于 ICL 参考区间（45%~55%）；预防投入占比连续 3 个月上升（9 月 11.2% → 12 月 14.8%）。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 归因洞察 ================= -->
+  <section class="panel" id="panel-insight">
+    <div class="grid c2">
+      <div class="card">
+        <h2>归因洞察 <span class="sub">按金额排序的改进线索</span></h2>
+        <div class="insight amber">
+          <strong>① 仪器故障停机 17.4 万元（占内部失败 52%）</strong>
+          <p>生化 3 号机 12 月质控失控 4 次、停机 2 次，直接带来复测与停机损失；建议做专项校准并排查试剂批号，列入 2027 年 1 月点检重点。</p>
+        </div>
+        <div class="insight amber">
+          <strong>② 客户重送复检 10.9 万元（占外部失败 59%）</strong>
+          <p>集中在报告延迟相关的 2 家客户；建议联动 TAT 达标率指标，对延迟标本做全过程追溯。</p>
+        </div>
+        <div class="insight">
+          <strong>③ 预防投入回报 1 : 2.6</strong>
+          <p>近 6 个月每 1 元预防投入对应减少 2.6 元失败成本；培训与流程改造是主要贡献项，建议 2027 年预防投入提升至总 COQ 的 20%。</p>
+        </div>
+      </div>
+      <div class="card">
+        <h2>建议动作 <span class="sub">可直接转整改项</span></h2>
+        <div class="tbl-wrap">
+          <table class="tbl">
+            <thead><tr><th>建议</th><th>对应明细</th><th class="num">预计影响</th></tr></thead>
+            <tbody>
+              <tr><td>生化 3 号机专项校准</td><td>仪器故障停机损失</td><td class="num">-12.0 万/月</td></tr>
+              <tr><td>报告 TAT 过程追溯</td><td>客户重送复检与赔偿</td><td class="num">-6.5 万/月</td></tr>
+              <tr><td>换批质控偏移评估上线</td><td>复检（复测）</td><td class="num">-3.2 万/月</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note" style="margin-top:10px">以上建议可一键推送至「审核与整改（CAPA）小应用」形成整改项，验证关闭后回写本应用成本变化。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 接口依赖 ================= -->
+  <section class="panel" id="panel-api">
+    <div class="kpis">
+      <div class="kpi"><div class="k-label">入向接口（调用外部系统）</div><div class="k-value">4<small>个</small></div><div class="k-note">LIS 检验前 · 财务 ERP</div></div>
+      <div class="kpi ok"><div class="k-label">出向能力接口（开放给平台）</div><div class="k-value">2<small>个</small></div><div class="k-note">成本结构、失败成本事件</div></div>
+      <div class="kpi"><div class="k-label">出向接口本月被调用</div><div class="k-value">6,600<small>次</small></div><div class="k-note">成本结构 0.39 万 · 失败事件 0.27 万</div></div>
+      <div class="kpi warn"><div class="k-label">今日网关调用</div><div class="k-value">1,240<small>次</small></div><div class="k-note">成功率 99.97% · 平均 58 ms</div></div>
+    </div>
+
+    <div class="card" style="margin-bottom:14px">
+      <h2>我调用的数据接口（入向） <span class="sub">经平台网关代理访问，不直连生产系统 · 按最小范围授权</span></h2>
+      <div class="tbl-wrap">
+        <table class="tbl">
+          <thead>
+            <tr><th>接口</th><th>来源系统</th><th>在本小应用里的用途</th><th>授权范围</th><th>状态</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="nowrap"><code class="iface">SAMPLE_REJECT_STATS</code><small>标本不合格统计</small></td><td class="nowrap">LIS 检验前模块</td><td class="iface-purpose">内部失败成本（重采 / 报废）归集来源</td><td class="nowrap">深圳公司 · 中心实验室</td><td><span class="tag ok">已授权</span></td></tr>
+            <tr><td class="nowrap"><code class="iface">TURNAROUND_TIME_STATS</code><small>标本周转时长统计</small></td><td class="nowrap">LIS 检验前模块</td><td class="iface-purpose">超时重采与延迟成本估算</td><td class="nowrap">深圳公司 · 中心实验室</td><td><span class="tag ok">已授权</span></td></tr>
+            <tr><td class="nowrap"><code class="iface">SAMPLE_VOLUME_GET</code><small>检验标本量与业务量统计</small></td><td class="nowrap">LIS 检验前模块</td><td class="iface-purpose">质量成本分摊与占营收比分母</td><td class="nowrap">深圳公司 · 中心实验室</td><td><span class="tag ok">已授权</span></td></tr>
+            <tr><td class="nowrap"><code class="iface">COST_GL_SUMMARY_GET</code><small>质量成本科目归集查询</small></td><td class="nowrap">财务共享平台（ERP）</td><td class="iface-purpose">四类质量成本科目金额归集</td><td class="nowrap">深圳公司 · 财务共享</td><td><span class="tag ok">已授权</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note" style="margin-top:10px">财务科目金额属于高敏数据，按审批范围返回脱敏值；成本归类规则（预防 / 鉴定 / 内部失败 / 外部失败）在本小应用内维护。</p>
+    </div>
+
+    <div class="grid c2">
+      <div class="card">
+        <h2>我提供的能力接口（出向） <span class="sub">其他小应用经网关按授权调用</span></h2>
+        <div class="tbl-wrap">
+          <table class="tbl">
+            <thead>
+              <tr><th>能力接口</th><th>开放的能力</th><th>消费小应用</th><th>敏感度</th><th class="num">月调用</th></tr>
+            </thead>
+            <tbody>
+            <tr><td class="nowrap"><code class="iface">COQ_SUMMARY_GET</code><small>质量成本结构与占比查询</small></td><td class="iface-desc">返回质量成本总额、四类结构与占营收比</td><td class="iface-cons">质量指标管理、合规与风险管理、质量智能体</td><td><span class="tag warn">中敏</span></td><td class="num">3,900</td></tr>
+            <tr><td class="nowrap"><code class="iface">COQ_FAILURE_EVENT_LIST</code><small>失败成本事件查询</small></td><td class="iface-desc">返回失败成本事件明细与关联整改单</td><td class="iface-cons">审核与整改（CAPA）、供应商与物料质量、标本运输质量、质量智能体</td><td><span class="tag warn">中敏</span></td><td class="num">2,700</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note" style="margin-top:10px">COQ 归类口径、分摊系数与失败事件关联规则都在本小应用内；对外只提供结构占比与事件清单，其他小应用不重复计算成本。</p>
+      </div>
+      <div class="card">
+        <h2>接口治理说明 <span class="sub">平台只做连接与治理</span></h2>
+        <div class="insight">
+          <strong>核心规则与闭环逻辑在本小应用</strong>
+          <p>业务规则、判定算法、闭环流程与数据模型都由本小应用自持；出向接口只读返回产出的结论、事件与统计结果，不复制逻辑。</p>
+        </div>
+        <div class="insight">
+          <strong>入向不直连、出向走网关</strong>
+          <p>入向数据由平台网关代理并脱敏；出向能力经网关鉴权与限流。一应用一授权，到期自动回收，调用全量留痕。</p>
+        </div>
+        <div class="insight amber">
+          <strong>敏感字段默认脱敏</strong>
+          <p>人员、金额等敏感字段按审批范围返回脱敏值；原始值不落开发环境，默认不进入大模型上下文。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+// ---------- Tab ----------
+document.getElementById('tabs').addEventListener('click', (e) => {
+  const t = e.target.closest('.tab'); if (!t) return;
+  document.querySelectorAll('.tab').forEach((x) => x.classList.toggle('is-active', x === t));
+  document.querySelectorAll('.panel').forEach((p) => p.classList.toggle('is-active', p.id === 'panel-' + t.dataset.tab));
+});
+
+// ---------- 归集明细筛选 ----------
+const chips = document.getElementById('detail-chips');
+const rows = Array.from(document.querySelectorAll('#detail-table tbody tr'));
+const countEl = document.getElementById('detail-count');
+chips.addEventListener('click', (e) => {
+  const c = e.target.closest('.chip'); if (!c) return;
+  chips.querySelectorAll('.chip').forEach((x) => x.classList.toggle('is-active', x === c));
+  const cat = c.dataset.cat;
+  let sum = 0, n = 0;
+  rows.forEach((tr) => {
+    const show = cat === '全部' || tr.dataset.cat === cat;
+    tr.style.display = show ? '' : 'none';
+    if (show) { n++; sum += parseFloat(tr.children[4].textContent); }
+  });
+  countEl.textContent = `共 ${n} 条 · 合计 ${sum.toFixed(1)} 万元`;
+});
+</script>
+</body>
+</html>

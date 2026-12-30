@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>审核与整改（CAPA）小应用 · KMQCMP</title>
+<link rel="stylesheet" href="../assets/miniapp.css" />
+</head>
+<body>
+<header class="top">
+  <div class="top-inner">
+    <div class="brand">
+      <span class="glyph">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M9 13.5l2.2 2.2 4-4"/></svg>
+      </span>
+      <div>
+        <h1>审核与整改（CAPA）小应用</h1>
+        <p>集团质量管理部 · 方若（审核主管）· v1.3.1 · 入向 2 个接口 · 出向 2 个能力</p>
+      </div>
+    </div>
+    <nav class="tabs" id="tabs">
+      <button class="tab is-active" data-tab="audit">审核计划</button>
+      <button class="tab" data-tab="finding">发现项</button>
+      <button class="tab" data-tab="capa">整改闭环</button>
+      <button class="tab" data-tab="board">审核看板</button>
+      <button class="tab" data-tab="api">接口依赖</button>
+    </nav>
+    <a class="back-link" href="/overview/market">← 返回应用广场</a>
+  </div>
+</header>
+
+<main>
+  <!-- ================= 审核计划 ================= -->
+  <section class="panel is-active" id="panel-audit">
+    <div class="kpis">
+      <div class="kpi"><div class="k-label">2026 审核计划</div><div class="k-value">8<small>项</small></div><div class="k-note">内审 5 · 外部检查 3</div></div>
+      <div class="kpi ok"><div class="k-label">已完成</div><div class="k-value">6<small>项</small></div><div class="k-note">已完成项均生成审核报告</div></div>
+      <div class="kpi warn"><div class="k-label">进行中</div><div class="k-value">1<small>项</small></div><div class="k-note">临床生化专业组 · 12-20 结束</div></div>
+      <div class="kpi"><div class="k-label">待启动</div><div class="k-value">1<small>项</small></div><div class="k-note">CNAS 监督评审 · 2027-01-12</div></div>
+    </div>
+
+    <div class="card">
+      <h2>审核计划表 <span class="sub">点击任意一条查看检查表进度</span></h2>
+      <div class="tbl-wrap">
+        <table class="tbl" id="audit-table">
+          <thead>
+            <tr><th>审核编号</th><th>审核类型</th><th>被审对象</th><th>审核员</th><th>计划日期</th><th>检查表进度</th><th>状态</th></tr>
+          </thead>
+          <tbody>
+            <tr class="clickable" data-key="AU-2026-06">
+              <td class="nowrap">AU-2026-06</td>
+              <td>内部审核</td>
+              <td>临床生化专业组</td>
+              <td>方若、苏芮</td>
+              <td class="nowrap">12-18 ~ 12-20</td>
+              <td style="min-width:150px"><div class="bar"><i style="width:67%"></i></div><small>8 / 12 条款</small></td>
+              <td><span class="tag warn">进行中</span></td>
+            </tr>
+            <tr class="clickable" data-key="AU-2026-07">
+              <td class="nowrap">AU-2026-07</td>
+              <td>外部检查（CNAS 监督评审）</td>
+              <td>集团 · 全实验室</td>
+              <td>方若</td>
+              <td class="nowrap">2027-01-12</td>
+              <td style="min-width:150px"><div class="bar warn"><i style="width:64%"></i></div><small>自查 14 / 22 条</small></td>
+              <td><span class="tag muted">待准备</span></td>
+            </tr>
+            <tr class="clickable" data-key="AU-2026-05">
+              <td class="nowrap">AU-2026-05</td>
+              <td>内部审核</td>
+              <td>临床免疫专业组</td>
+              <td>方若、顾言</td>
+              <td class="nowrap">11-12 ~ 11-13</td>
+              <td style="min-width:150px"><div class="bar"><i style="width:100%"></i></div><small>10 / 10 条款</small></td>
+              <td><span class="tag ok">已完成</span></td>
+            </tr>
+            <tr class="clickable" data-key="AU-2026-04">
+              <td class="nowrap">AU-2026-04</td>
+              <td>外部检查（市药监局飞行检查）</td>
+              <td>广州公司 · 全员</td>
+              <td>顾言</td>
+              <td class="nowrap">11-08</td>
+              <td style="min-width:150px"><div class="bar"><i style="width:100%"></i></div><small>发现不符合 2 项 · 均已关闭</small></td>
+              <td><span class="tag ok">已完成</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note" style="margin-top:10px">内审检查表按 ISO 15189 条款库自动生成；检查发现可一键转为「发现项」并进入 CAPA 闭环。</p>
+    </div>
+  </section>
+
+  <!-- ================= 发现项 ================= -->
+  <section class="panel" id="panel-finding">
+    <div class="kpis">
+      <div class="kpi"><div class="k-label">本年发现项</div><div class="k-value">42<small>项</small></div><div class="k-note">严重 3 · 一般 21 · 观察 18</div></div>
+      <div class="kpi warn"><div class="k-label">待整改 / 整改中</div><div class="k-value">2<small>/ 3</small></div><div class="k-note">涉及 4 个责任部门</div></div>
+      <div class="kpi bad"><div class="k-label">逾期未关闭</div><div class="k-value">1<small>项</small></div><div class="k-note">NC-2026-014 已超期 4 天</div></div>
+      <div class="kpi ok"><div class="k-label">按期关闭率</div><div class="k-value">92.0<small>%</small></div><div class="k-note">平均关闭周期 12.6 天</div></div>
+    </div>
+
+    <div class="card">
+      <h2>发现项清单 <span class="sub">点击任意一条查看原因分析与整改验证</span></h2>
+      <div class="tbl-wrap">
+        <table class="tbl" id="finding-table">
+          <thead>
+            <tr><th>编号</th><th>严重程度</th><th>条款</th><th>发现项描述</th><th>责任部门</th><th>责任人</th><th>整改期限</th><th>状态</th></tr>
+          </thead>
+          <tbody>
+            <tr class="clickable" data-key="NC-2026-018">
+              <td class="nowrap">NC-2026-018</td>
+              <td><span class="tag warn">一般不符合</span></td>
+              <td class="nowrap">ISO 15189 6.4.4</td>
+              <td>试剂批号间质控偏移未及时记录与评估</td>
+              <td>临床免疫</td>
+              <td>沈宁</td>
+              <td class="nowrap">2026-12-31</td>
+              <td><span class="tag muted">待整改</span></td>
+            </tr>
+            <tr class="clickable" data-key="NC-2026-021">
+              <td class="nowrap">NC-2026-021</td>
+              <td><span class="tag teal">观察项</span></td>
+              <td class="nowrap">ISO 15189 7.3.1</td>
+              <td>标本拒收登记缺少原因分类，无法按原因统计</td>
+              <td>临床生化</td>
+              <td>江岚</td>
+              <td class="nowrap">2027-01-05</td>
+              <td><span class="tag info">整改中</span></td>
+            </tr>
+            <tr class="clickable" data-key="NC-2026-014">
+              <td class="nowrap">NC-2026-014</td>
+              <td><span class="tag bad">严重不符合</span></td>
+              <td class="nowrap">CNAS-CL02 8.7</td>
+              <td>整改未按期验证关闭，且无延期审批记录</td>
+              <td>质量管理部</td>
+              <td>顾言</td>
+              <td class="nowrap" style="color:var(--red)">2026-12-20（逾期）</td>
+              <td><span class="tag warn">待验证</span></td>
+            </tr>
+            <tr class="clickable" data-key="NC-2026-009">
+              <td class="nowrap">NC-2026-009</td>
+              <td><span class="tag warn">一般不符合</span></td>
+              <td class="nowrap">ISO 15189 5.5</td>
+              <td>人员授权到期未及时更新，2 名人员超期在岗</td>
+              <td>设备保障组</td>
+              <td>周孜</td>
+              <td class="nowrap">2026-12-10</td>
+              <td><span class="tag ok">已关闭</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 整改闭环 ================= -->
+  <section class="panel" id="panel-capa">
+    <div class="card" style="margin-bottom:14px">
+      <h2>整改闭环看板 <span class="sub">发现 → 原因分析 → 措施制定 → 实施 → 验证关闭</span></h2>
+      <div class="kanban">
+        <div class="kcol">
+          <h3>待整改 <b>2</b></h3>
+          <div class="kcard">
+            <strong>NC-2026-018 · 一般</strong>
+            <p>试剂批号间质控偏移未及时记录与评估</p>
+            <div class="meta"><span>临床免疫 · 沈宁</span><span>12-31 到期</span></div>
+          </div>
+          <div class="kcard">
+            <strong>NC-2026-024 · 观察</strong>
+            <p>内审检查表个别条款记录不完整</p>
+            <div class="meta"><span>临床分子 · 陆遥</span><span>01-08 到期</span></div>
+          </div>
+        </div>
+        <div class="kcol">
+          <h3>整改中 <b>3</b></h3>
+          <div class="kcard">
+            <strong>NC-2026-021 · 观察</strong>
+            <p>标本拒收登记缺少原因分类</p>
+            <div class="meta"><span>临床生化 · 江岚</span><span>01-05 到期</span></div>
+          </div>
+          <div class="kcard">
+            <strong>NC-2026-017 · 一般</strong>
+            <p>温湿度监控记录偶有漏记</p>
+            <div class="meta"><span>设备保障组 · 周孜</span><span>12-28 到期</span></div>
+          </div>
+          <div class="kcard">
+            <strong>NC-2026-019 · 观察</strong>
+            <p>新员工上岗培训记录未归档</p>
+            <div class="meta"><span>临床免疫 · 沈宁</span><span>01-03 到期</span></div>
+          </div>
+        </div>
+        <div class="kcol">
+          <h3>待验证 <b>1</b></h3>
+          <div class="kcard" style="border-color:#e5c07b">
+            <strong style="color:var(--amber)">NC-2026-014 · 严重（逾期）</strong>
+            <p>整改未按期验证关闭，且无延期审批记录</p>
+            <div class="meta"><span>质量管理部 · 顾言</span><span style="color:var(--red)">已超期 4 天</span></div>
+          </div>
+        </div>
+        <div class="kcol">
+          <h3>已关闭 <b>36</b></h3>
+          <div class="kcard">
+            <strong>NC-2026-009 · 一般</strong>
+            <p>人员授权到期未及时更新</p>
+            <div class="meta"><span>设备保障组</span><span>12-09 关闭</span></div>
+          </div>
+          <div class="kcard">
+            <strong>NC-2026-006 · 一般</strong>
+            <p>质控品效期检查记录不完整</p>
+            <div class="meta"><span>临床生化</span><span>11-26 关闭</span></div>
+          </div>
+          <p class="note" style="text-align:center">其余 34 项已归档</p>
+        </div>
+      </div>
+    </div>
+    <p class="note">看板每张卡片可展开原因分析（5Why）、纠正措施、预防措施与验证证据；验证通过后回写 CAPA 关闭记录，并同步至「质量指标管理小应用」的整改按期关闭率。</p>
+  </section>
+
+  <!-- ================= 审核看板 ================= -->
+  <section class="panel" id="panel-board">
+    <div class="kpis">
+      <div class="kpi"><div class="k-label">本年发现项</div><div class="k-value">42<small>项</small></div><div class="k-note">覆盖 5 个专业组 / 3 类不符合</div></div>
+      <div class="kpi ok"><div class="k-label">按期关闭率</div><div class="k-value">92.0<small>%</small></div><div class="k-note">目标 ≥ 95%</div></div>
+      <div class="kpi"><div class="k-label">平均关闭周期</div><div class="k-value">12.6<small>天</small></div><div class="k-note">较去年 -2.4 天</div></div>
+      <div class="kpi warn"><div class="k-label">重复发现项</div><div class="k-value">3<small>项</small></div><div class="k-note">同一条款两年内再次出现</div></div>
+    </div>
+    <div class="grid c2e">
+      <div class="card">
+        <h2>发现项分布（按专业组）</h2>
+        <div class="rowbar"><span>临床生化</span><div class="bar"><i style="width:100%"></i></div><span class="rb-val">12 项</span></div>
+        <div class="rowbar"><span>临床免疫</span><div class="bar"><i style="width:75%"></i></div><span class="rb-val">9 项</span></div>
+        <div class="rowbar"><span>质量管理部</span><div class="bar"><i style="width:67%"></i></div><span class="rb-val">8 项</span></div>
+        <div class="rowbar"><span>临床分子</span><div class="bar"><i style="width:58%"></i></div><span class="rb-val">7 项</span></div>
+        <div class="rowbar"><span>临床血液</span><div class="bar"><i style="width:50%"></i></div><span class="rb-val">6 项</span></div>
+      </div>
+      <div class="card">
+        <h2>发现项类型</h2>
+        <div class="rowbar"><span>文件与记录</span><div class="bar"><i style="width:100%"></i></div><span class="rb-val">14 项</span></div>
+        <div class="rowbar"><span>过程执行</span><div class="bar"><i style="width:79%"></i></div><span class="rb-val">11 项</span></div>
+        <div class="rowbar"><span>人员与培训</span><div class="bar"><i style="width:57%"></i></div><span class="rb-val">8 项</span></div>
+        <div class="rowbar"><span>设备与环境</span><div class="bar"><i style="width:43%"></i></div><span class="rb-val">6 项</span></div>
+        <div class="rowbar"><span>其他</span><div class="bar"><i style="width:21%"></i></div><span class="rb-val">3 项</span></div>
+        <div class="insight" style="margin-top:12px">
+          <strong>重复发现项需重点关注</strong>
+          <p>「记录不完整」类问题占 33%，建议把记录完整性检查前置到日常点检（联动「点检与抽检小应用」）。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 接口依赖 ================= -->
+  <section class="panel" id="panel-api">
+    <div class="kpis">
+      <div class="kpi"><div class="k-label">入向接口（调用外部系统）</div><div class="k-value">2<small>个</small></div><div class="k-note">主数据 · LIS 质控</div></div>
+      <div class="kpi ok"><div class="k-label">出向能力接口（开放给平台）</div><div class="k-value">2<small>个</small></div><div class="k-note">发现项查询、闭环统计</div></div>
+      <div class="kpi"><div class="k-label">出向接口本月被调用</div><div class="k-value">1.1 万<small>次</small></div><div class="k-note">发现项 0.68 万 · 闭环统计 0.42 万</div></div>
+      <div class="kpi warn"><div class="k-label">今日网关调用</div><div class="k-value">980<small>次</small></div><div class="k-note">成功率 99.93% · 平均 54 ms</div></div>
+    </div>
+
+    <div class="card" style="margin-bottom:14px">
+      <h2>我调用的数据接口（入向） <span class="sub">经平台网关代理访问，不直连生产系统 · 按最小范围授权</span></h2>
+      <div class="tbl-wrap">
+        <table class="tbl">
+          <thead>
+            <tr><th>接口</th><th>来源系统</th><th>在本小应用里的用途</th><th>授权范围</th><th>状态</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="nowrap"><code class="iface">LAB_SCOPE_LIST</code><small>实验室与专业组目录</small></td><td class="nowrap">集团主数据平台</td><td class="iface-purpose">审核对象、条款适用范围校验</td><td class="nowrap">集团 · 全部实验室</td><td><span class="tag ok">已授权</span></td></tr>
+            <tr><td class="nowrap"><code class="iface">QC_ANOMALY_LIST</code><small>质控异常记录查询</small></td><td class="nowrap">LIS 质控模块</td><td class="iface-purpose">点检 / 抽检异常转入整改的来源核对</td><td class="nowrap">集团 · 全部实验室</td><td><span class="tag ok">已授权</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note" style="margin-top:10px">本小应用只取「主数据 + 异常明细」两类入向数据；审核计划、条款库、原因分析与验证关闭全部在本应用内闭环。</p>
+    </div>
+
+    <div class="grid c2">
+      <div class="card">
+        <h2>我提供的能力接口（出向） <span class="sub">其他小应用经网关按授权调用</span></h2>
+        <div class="tbl-wrap">
+          <table class="tbl">
+            <thead>
+              <tr><th>能力接口</th><th>开放的能力</th><th>消费小应用</th><th>敏感度</th><th class="num">月调用</th></tr>
+            </thead>
+            <tbody>
+            <tr><td class="nowrap"><code class="iface">CAPA_FINDING_QUERY</code><small>整改发现项查询</small></td><td class="iface-desc">查询发现项、整改状态、责任人与期限、关闭日期</td><td class="iface-cons">质量指标管理、质量成本（COQ）、合规与风险管理、质量智能体</td><td><span class="tag warn">中敏</span></td><td class="num">6,800</td></tr>
+            <tr><td class="nowrap"><code class="iface">CAPA_CLOSURE_STATS_GET</code><small>整改闭环统计查询</small></td><td class="iface-desc">返回按期关闭率、逾期数与平均关闭天数</td><td class="iface-cons">质量指标管理、质量体系与计划、质量智能体</td><td><span class="tag ok">低敏</span></td><td class="num">4,200</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note" style="margin-top:10px">闭环规则（原因分析 → 整改 → 验证 → 关闭）与逾期判定逻辑在本小应用内执行；对外只开放发现项与统计结论。</p>
+      </div>
+      <div class="card">
+        <h2>接口治理说明 <span class="sub">平台只做连接与治理</span></h2>
+        <div class="insight">
+          <strong>核心规则与闭环逻辑在本小应用</strong>
+          <p>业务规则、判定算法、闭环流程与数据模型都由本小应用自持；出向接口只读返回产出的结论、事件与统计结果，不复制逻辑。</p>
+        </div>
+        <div class="insight">
+          <strong>入向不直连、出向走网关</strong>
+          <p>入向数据由平台网关代理并脱敏；出向能力经网关鉴权与限流。一应用一授权，到期自动回收，调用全量留痕。</p>
+        </div>
+        <div class="insight amber">
+          <strong>敏感字段默认脱敏</strong>
+          <p>人员、金额等敏感字段按审批范围返回脱敏值；原始值不落开发环境，默认不进入大模型上下文。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- 详情抽屉 -->
+<div class="drawer-mask" id="mask"></div>
+<aside class="drawer" id="drawer" aria-hidden="true">
+  <header>
+    <div>
+      <h3 id="d-title">-</h3>
+      <small id="d-meta"></small>
+    </div>
+    <button class="ico-btn" id="d-close" aria-label="关闭">×</button>
+  </header>
+  <div class="body">
+    <dl class="kv">
+      <dt>严重程度</dt><dd id="d-level"></dd>
+      <dt>依据条款</dt><dd id="d-clause"></dd>
+      <dt>被审对象</dt><dd id="d-object"></dd>
+      <dt>责任部门</dt><dd id="d-dept"></dd>
+      <dt>责任人 / 期限</dt><dd id="d-owner"></dd>
+    </dl>
+    <div class="field-box">
+      <h4>发现项描述</h4>
+      <p id="d-desc"></p>
+    </div>
+    <div class="field-box">
+      <h4>原因分析（5Why 摘要）</h4>
+      <p id="d-cause"></p>
+    </div>
+    <div class="field-box">
+      <h4>纠正措施 / 预防措施</h4>
+      <p id="d-action"></p>
+    </div>
+    <div class="field-box">
+      <h4>验证方式与证据</h4>
+      <p id="d-verify"></p>
+    </div>
+  </div>
+  <footer>
+    <button class="btn ghost" id="d-cancel">关闭</button>
+    <button class="btn primary" id="d-close-capa">验证关闭</button>
+  </footer>
+</aside>
+
+<script>
+// ---------- Tab ----------
+document.getElementById('tabs').addEventListener('click', (e) => {
+  const t = e.target.closest('.tab'); if (!t) return;
+  document.querySelectorAll('.tab').forEach((x) => x.classList.toggle('is-active', x === t));
+  document.querySelectorAll('.panel').forEach((p) => p.classList.toggle('is-active', p.id === 'panel-' + t.dataset.tab));
+});
+
+// ---------- 发现项数据 ----------
+const FINDINGS = {
+  'NC-2026-018': {
+    title: 'NC-2026-018 · 试剂批号间质控偏移未及时记录与评估',
+    meta: '一般不符合 · 待整改 · 期限 2026-12-31',
+    level: '一般不符合', clause: 'ISO 15189 6.4.4', object: '临床免疫专业组（AU-2026-05 内审）', dept: '临床免疫', owner: '沈宁 · 2026-12-31',
+    desc: '新批号试剂启用后，L2 水平质控均值较前批号偏移 1.6 SD，未在换批记录中登记偏移情况及评估结论。',
+    cause: '① 换批流程未把「质控偏移评估」列为必填项；② LIS 无批号切换提醒与质控趋势对比视图；③ 审核前培训未覆盖换批评估要求。',
+    action: '纠正：补做偏移评估并回填记录。预防：在换批流程中增加质控偏移评估必填项，并在 LIS 新批号启用时推送提醒；补充换批 SOP 与培训。',
+    verify: '验证方式：抽查下一批号切换记录 3 份 + LIS 提醒功能截图；责任人：方若。'
+  },
+  'NC-2026-021': {
+    title: 'NC-2026-021 · 标本拒收登记缺少原因分类',
+    meta: '观察项 · 整改中 · 期限 2027-01-05',
+    level: '观察项', clause: 'ISO 15189 7.3.1', object: '临床生化专业组（AU-2026-06 内审）', dept: '临床生化', owner: '江岚 · 2027-01-05',
+    desc: '实验室标本拒收登记仅记录数量与日期，未按原因（溶血、量不足、容器错误等）分类，无法开展原因分析与改进。',
+    cause: '① 现行登记表为纸质模板，未设原因分类字段；② 标本拒收信息未电子化，无法汇总统计。',
+    action: '纠正：在标本不合格统计中增加原因分类字段。预防：上线「标本不良统计」接口的数据沉淀，按月生成原因分布并反馈至采血环节。',
+    verify: '验证方式：导出 12 月标本拒收记录核查原因分类字段覆盖率；责任人：方若。'
+  },
+  'NC-2026-014': {
+    title: 'NC-2026-014 · 整改未按期验证关闭',
+    meta: '严重不符合 · 待验证 · 已逾期 4 天',
+    level: '严重不符合', clause: 'CNAS-CL02 8.7', object: '质量管理部（AU-2026-04 飞行检查）', dept: '质量管理部', owner: '顾言 · 2026-12-20（已逾期）',
+    desc: '飞行检查提出的 2 项整改措施已实施，但到期未完成验证关闭，且系统内无延期审批记录。',
+    cause: '① 整改验证缺少到期提醒与升级机制；② 延期申请流程未在线化，口头延期未留痕。',
+    action: '纠正：立即完成 2 项整改验证并补齐记录。预防：平台增加到期提醒（到期前 7 天 / 3 天 / 当天）与延期审批流，逾期自动升级至质量负责人。',
+    verify: '验证方式：验证记录、延期审批单；责任人：林知夏（平台管理员）。'
+  },
+  'NC-2026-009': {
+    title: 'NC-2026-009 · 人员授权到期未及时更新',
+    meta: '一般不符合 · 已关闭 · 期限 2026-12-10',
+    level: '一般不符合', clause: 'ISO 15189 5.5', object: '设备保障组', dept: '设备保障组', owner: '周孜 · 2026-12-10',
+    desc: '2 名人员授权到期后仍继续在岗操作，授权档案未更新。',
+    cause: '① 授权有效期信息未与人力系统同步；② 到期提醒由人工记忆，无系统预警。',
+    action: '纠正：暂停 2 名人员相关操作，补做授权考核后更新授权。预防：接入人员资质与授权查询接口，每月自动生成到期清单并推送提醒。',
+    verify: '验证方式：授权档案复查 2 份，与人力系统数据一致；于 2026-12-09 验证关闭。'
+  }
+};
+
+const mask = document.getElementById('mask');
+const drawer = document.getElementById('drawer');
+let curFinding = null;
+
+function openFinding(key) {
+  const f = FINDINGS[key]; if (!f) return;
+  curFinding = key;
+  document.getElementById('d-title').textContent = f.title;
+  document.getElementById('d-meta').textContent = f.meta;
+  document.getElementById('d-level').textContent = f.level;
+  document.getElementById('d-clause').textContent = f.clause;
+  document.getElementById('d-object').textContent = f.object;
+  document.getElementById('d-dept').textContent = f.dept;
+  document.getElementById('d-owner').textContent = f.owner;
+  document.getElementById('d-desc').textContent = f.desc;
+  document.getElementById('d-cause').textContent = f.cause;
+  document.getElementById('d-action').textContent = f.action;
+  document.getElementById('d-verify').textContent = f.verify;
+  const btn = document.getElementById('d-close-capa');
+  const closed = key === 'NC-2026-009';
+  btn.disabled = closed;
+  btn.textContent = closed ? '已关闭' : '验证关闭';
+  mask.classList.add('open'); drawer.classList.add('open');
+}
+function closeDrawer() { mask.classList.remove('open'); drawer.classList.remove('open'); }
+document.getElementById('d-close').onclick = closeDrawer;
+document.getElementById('d-cancel').onclick = closeDrawer;
+mask.onclick = closeDrawer;
+
+document.querySelectorAll('#finding-table tbody tr').forEach((tr) => {
+  tr.addEventListener('click', () => {
+    document.querySelectorAll('#finding-table tbody tr').forEach((x) => x.classList.remove('is-selected'));
+    tr.classList.add('is-selected');
+    openFinding(tr.dataset.key);
+  });
+});
+
+document.getElementById('d-close-capa').onclick = () => {
+  if (!curFinding) return;
+  const row = document.querySelector(`#finding-table tbody tr[data-key="${curFinding}"]`);
+  if (row) row.children[7].innerHTML = '<span class="tag ok">已关闭</span>';
+  closeDrawer();
+};
+</script>
+</body>
+</html>

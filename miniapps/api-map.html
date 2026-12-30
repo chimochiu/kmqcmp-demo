@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>小应用接口全景 · KMQCMP</title>
+<link rel="stylesheet" href="./assets/miniapp.css" />
+<style>
+.map-hero { background: linear-gradient(135deg, #00463f 0%, #00705f 55%, #0b8f7c 100%); color:#fff; border-radius:18px; padding: 24px 26px; margin-bottom: 16px; }
+.map-hero h1 { font-size: 21px; font-weight: 700; }
+.map-hero p { font-size: 13px; color: rgba(255,255,255,.86); margin-top: 8px; line-height: 1.65; max-width: 860px; }
+.flow { display:grid; grid-template-columns: 1fr auto 1fr auto 1fr; gap:12px; align-items:center; margin-top: 18px; }
+.flow-box { background: rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.22); border-radius:12px; padding:12px 14px; }
+.flow-box b { display:block; font-size:20px; }
+.flow-box span { font-size:12px; color: rgba(255,255,255,.82); }
+.flow-arrow { font-size:18px; color: rgba(255,255,255,.75); }
+.principles { display:grid; grid-template-columns: repeat(4, 1fr); gap:12px; margin-bottom:16px; }
+.pr { background:#fff; border:1px solid var(--line); border-radius:12px; padding:14px; }
+.pr strong { display:block; font-size:13.5px; margin-bottom:4px; color: var(--teal-d); }
+.pr p { font-size:12px; color:#47605f; line-height:1.55; }
+table.map { width:100%; border-collapse:collapse; font-size:12.5px; }
+table.map th { text-align:left; color:var(--muted); font-size:11.5px; font-weight:600; padding:8px 10px; background:#f7fafa; border-bottom:1px solid var(--line); white-space:nowrap; }
+table.map td { padding:9px 10px; border-bottom:1px solid #eef2f3; vertical-align:top; }
+table.map tr:last-child td { border-bottom:0; }
+table.map td.sys { width:190px; background:#fbfcfc; border-right:1px solid #eef2f3; }
+table.map td.sys strong { display:block; font-size:12.5px; }
+table.map td.sys small { display:block; color:var(--muted); font-size:11.5px; margin-top:3px; }
+table.map code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size:11.5px; color: var(--teal-d); display:block; }
+table.map code + small { display:block; color:#3d5257; font-size:12px; margin-top:2px; }
+table.map td.cons { color:#3d5257; line-height:1.5; }
+table.map td.desc { color:#47605f; line-height:1.5; max-width:420px; }
+.tbl-wrap { background:#fff; border:1px solid var(--line); border-radius:14px; padding:4px 14px 8px; margin-bottom:16px; }
+.tabs2 { display:flex; gap:8px; margin-bottom:12px; flex-wrap:wrap; }
+.tabs2 button { border:1px solid var(--line); background:#fff; border-radius:999px; padding:7px 14px; font-size:13px; cursor:pointer; color:#3d5257; }
+.tabs2 button.is-active { background:var(--teal); border-color:var(--teal); color:#fff; font-weight:600; }
+@media (max-width: 900px) { .principles { grid-template-columns: 1fr 1fr; } .flow { grid-template-columns: 1fr; } .flow-arrow { display:none; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-inner">
+    <div class="brand">
+      <span class="glyph">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h6l2 2h8v10H4z"/><path d="M8 13h8M8 16h5"/></svg>
+      </span>
+      <div>
+        <h1>小应用接口全景</h1>
+        <p>KMQCMP · 入向 25 个 · 出向 29 个 · 14 个质控小应用</p>
+      </div>
+    </div>
+    <nav class="tabs" id="tabs">
+      <button class="tab is-active" data-tab="all">全景</button>
+      <button class="tab" data-tab="in">入向接口</button>
+      <button class="tab" data-tab="out">出向能力</button>
+    </nav>
+    <a class="back-link" href="./index.html">← 返回小应用目录</a>
+  </div>
+</header>
+<main>
+  <section class="panel is-active" id="panel-all">
+    <div class="map-hero">
+      <h1>外部系统 → 质控小应用 → 平台内其他小应用</h1>
+      <p>小应用不直连生产系统：所有数据经平台网关代理、按授权范围取数；核心规则、算法与闭环逻辑仍运行在各小应用内，出向接口只共享「结论 / 事件 / 状态」。</p>
+      <div class="flow">
+        <div class="flow-box"><b>15</b><span>个外部系统（入向来源）</span></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-box"><b>25</b><span>个入向接口 · 14 个小应用调用</span></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-box"><b>29</b><span>个出向能力接口 · 小应用之间互调</span></div>
+      </div>
+    </div>
+    <div class="principles">
+      <div class="pr"><strong>核心在小应用</strong><p>点检频次、抽检规则、COQ 口径、指标口径、PBRT 规则、CAPA 闭环逻辑都在各自小应用内实现。</p></div>
+      <div class="pr"><strong>平台只管连接与治理</strong><p>统一身份、接口授权 + 数据范围、网关鉴权、字段脱敏、限流、调用留痕与目录发现。</p></div>
+      <div class="pr"><strong>入向不直连</strong><p>LIS / SRM / 北森 / 设备 / 财务 / EHS 等系统数据统一由平台网关代理，小应用不建专线与账号。</p></div>
+      <div class="pr"><strong>出向 = 能力共享</strong><p>其他小应用读取结论或订阅事件，不复制逻辑；要改逻辑回到提供方小应用迭代。</p></div>
+    </div>
+    <div class="insight">
+      <strong>本期新增的对接重点</strong>
+      <p>生产（LIS 检验前/质控）、供应（供应链协同、SRM 供应商、冷链温控）、北森人力与培训（资质、证书到期、培训考核）、设备（维保工单）、财务（质量成本科目）、EHS（职业健康、危害因素）、物流 TMS、LIMS 方法管理、EQMS 受控文件。</p>
+    </div>
+  </section>
+
+  <section class="panel" id="panel-in">
+    <div class="card" style="padding:4px 14px 8px">
+      <div class="tbl-wrap">
+        <table class="map">
+          <thead><tr><th>来源系统</th><th>接口编码 / 名称</th><th>敏感度</th><th>消费小应用</th></tr></thead>
+          <tbody>
+            <tr><td class="sys" rowspan="3"><strong>LIS 检验前模块</strong><small>3 个接口</small></td><td><code>TURNAROUND_TIME_STATS</code><small>标本周转时长统计</small></td><td><span class="tag ok">低</span></td><td class="cons">质量成本（COQ）、标本运输质量</td></tr><tr><td><code>SAMPLE_REJECT_STATS</code><small>标本不合格统计</small></td><td><span class="tag ok">低</span></td><td class="cons">质量成本（COQ）、标本运输质量</td></tr><tr><td><code>SAMPLE_VOLUME_GET</code><small>检验标本量与业务量统计</small></td><td><span class="tag ok">低</span></td><td class="cons">质量成本（COQ）、质量指标管理、标本运输质量</td></tr><tr><td class="sys" rowspan="3"><strong>LIS 质控模块</strong><small>3 个接口</small></td><td><code>QC_RESULT_QUERY</code><small>质控结果查询</small></td><td><span class="tag warn">中</span></td><td class="cons">点检与抽检、研发与方法验证、PBRT QC 与预警拦截</td></tr><tr><td><code>QC_ANOMALY_LIST</code><small>质控异常记录查询</small></td><td><span class="tag warn">中</span></td><td class="cons">审核与整改（CAPA）、点检与抽检、质量智能体、PBRT QC 与预警拦截</td></tr><tr><td><code>QC_RULE_GET</code><small>质控规则配置查询</small></td><td><span class="tag ok">低</span></td><td class="cons">点检与抽检</td></tr><tr><td class="sys" rowspan="3"><strong>北森人力与培训系统</strong><small>3 个接口</small></td><td><code>STAFF_TRAINING_RECORD_GET</code><small>培训与考核记录查询</small></td><td><span class="tag warn">中</span></td><td class="cons">质量体系与计划、AI/IT 服务与信息资源、职业健康安全</td></tr><tr><td><code>STAFF_CERT_EXPIRE_LIST</code><small>岗位证书到期清单</small></td><td><span class="tag warn">中</span></td><td class="cons">合规与风险管理、点检与抽检、AI/IT 服务与信息资源、职业健康安全</td></tr><tr><td><code>STAFF_COMPETENCY_GET</code><small>人员资质与授权查询</small></td><td><span class="tag bad">高</span></td><td class="cons">AI/IT 服务与信息资源、职业健康安全</td></tr><tr><td class="sys" rowspan="3"><strong>设备管理平台</strong><small>3 个接口</small></td><td><code>INSTRUMENT_PROFILE_GET</code><small>仪器档案查询</small></td><td><span class="tag bad">高</span></td><td class="cons">研发与方法验证</td></tr><tr><td><code>MAINTENANCE_ORDER_GET</code><small>仪器维保工单查询</small></td><td><span class="tag ok">低</span></td><td class="cons">点检与抽检、研发与方法验证</td></tr><tr><td><code>CALIBRATION_DUE_LIST</code><small>设备校准到期清单</small></td><td><span class="tag warn">中</span></td><td class="cons">点检与抽检、质量指标管理</td></tr><tr><td class="sys" rowspan="2"><strong>EHS 职业健康系统</strong><small>2 个接口</small></td><td><code>HAZARD_FACTOR_MONITOR_GET</code><small>职业危害因素监测查询</small></td><td><span class="tag warn">中</span></td><td class="cons">职业健康安全</td></tr><tr><td><code>OCC_HEALTH_EXAM_GET</code><small>职业健康体检结果查询</small></td><td><span class="tag bad">高</span></td><td class="cons">职业健康安全</td></tr><tr><td class="sys" rowspan="2"><strong>供应链协同平台</strong><small>2 个接口</small></td><td><code>MATERIAL_LOT_TRACE_GET</code><small>物料批次与效期追溯</small></td><td><span class="tag ok">低</span></td><td class="cons">点检与抽检、供应商与物料质量</td></tr><tr><td><code>QC_MATERIAL_STOCK</code><small>质控品库存查询</small></td><td><span class="tag ok">低</span></td><td class="cons">供应商与物料质量</td></tr><tr><td class="sys" rowspan="1"><strong>EQAS 室间质评系统</strong><small>1 个接口</small></td><td><code>EQA_RESULT_QUERY</code><small>室间质评成绩查询</small></td><td><span class="tag warn">中</span></td><td class="cons">质量指标管理、室间质评与集团比对</td></tr><tr><td class="sys" rowspan="1"><strong>LIMS 方法管理</strong><small>1 个接口</small></td><td><code>METHOD_VALIDATION_GET</code><small>方法性能验证记录查询</small></td><td><span class="tag warn">中</span></td><td class="cons">研发与方法验证、PBRT QC 与预警拦截、室间质评与集团比对</td></tr><tr><td class="sys" rowspan="1"><strong>供应商协同平台（SRM）</strong><small>1 个接口</small></td><td><code>SUPPLIER_QUALIFICATION_GET</code><small>供应商资质与评价查询</small></td><td><span class="tag warn">中</span></td><td class="cons">供应商与物料质量</td></tr><tr><td class="sys" rowspan="1"><strong>冷链温控平台</strong><small>1 个接口</small></td><td><code>COLD_CHAIN_TEMP_GET</code><small>冷链温控记录查询</small></td><td><span class="tag warn">中</span></td><td class="cons">供应商与物料质量、标本运输质量</td></tr><tr><td class="sys" rowspan="1"><strong>标本物流 TMS</strong><small>1 个接口</small></td><td><code>SAMPLE_TRANSFER_TRACE_GET</code><small>标本转运轨迹与交接查询</small></td><td><span class="tag warn">中</span></td><td class="cons">标本运输质量</td></tr><tr><td class="sys" rowspan="1"><strong>财务共享平台（ERP）</strong><small>1 个接口</small></td><td><code>COST_GL_SUMMARY_GET</code><small>质量成本科目归集查询</small></td><td><span class="tag bad">高</span></td><td class="cons">质量成本（COQ）</td></tr><tr><td class="sys" rowspan="1"><strong>质量体系文件系统（EQMS）</strong><small>1 个接口</small></td><td><code>DOC_CONTROLLED_LIST</code><small>受控文件清单查询</small></td><td><span class="tag ok">低</span></td><td class="cons">合规与风险管理、质量体系与计划</td></tr><tr><td class="sys" rowspan="1"><strong>集团主数据平台</strong><small>1 个接口</small></td><td><code>LAB_SCOPE_LIST</code><small>实验室与专业组目录</small></td><td><span class="tag ok">低</span></td><td class="cons">合规与风险管理、质量体系与计划、审核与整改（CAPA）、质量指标管理、室间质评与集团比对、AI/IT 服务与信息资源</td></tr><tr><td class="sys" rowspan="1"><strong>集团质量指标仓库</strong><small>1 个接口</small></td><td><code>QC_MONTHLY_METRICS</code><small>质控指标月度汇总</small></td><td><span class="tag warn">中</span></td><td class="cons">质量体系与计划、质量指标管理、质量智能体、室间质评与集团比对</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="panel-out">
+    <div class="card" style="padding:4px 14px 8px">
+      <div class="tbl-wrap">
+        <table class="map">
+          <thead><tr><th>提供方小应用</th><th>能力接口</th><th>能力说明（逻辑在小应用内）</th><th>消费小应用</th></tr></thead>
+          <tbody>
+            <tr><td class="sys" rowspan="2"><strong>审核与整改（CAPA）小应用</strong><small>方若 · 集团质量管理部</small></td><td><code>CAPA_FINDING_QUERY</code><small>整改发现项查询</small></td><td class="desc">查询内审、外审、点检、抽检与室间质评来源的发现项及其整改状态、责任人、期限与关闭日期。</td><td class="cons">质量指标管理、质量成本（COQ）、合规与风险管理、质量智能体</td></tr><tr><td><code>CAPA_CLOSURE_STATS_GET</code><small>整改闭环统计查询</small></td><td class="desc">按期间返回发现项总数、按期关闭数、逾期数、平均关闭天数与按期关闭率，供指标管理与体系报告引用。</td><td class="cons">质量指标管理、质量体系与计划、质量智能体</td></tr><tr><td class="sys" rowspan="2"><strong>点检与抽检小应用</strong><small>江岚 · 广州公司</small></td><td><code>INSPECTION_RECORD_QUERY</code><small>点检记录查询</small></td><td class="desc">查询每日/每班次点检任务的执行结果、异常标记、执行人与检查时间。</td><td class="cons">审核与整改（CAPA）、质量指标管理、质量智能体</td></tr><tr><td><code>SPOT_CHECK_RESULT_GET</code><small>抽检结果与合格率查询</small></td><td class="desc">查询抽样复测/双人比对/仪器间比对的抽检结果、合格率与问题数。</td><td class="cons">审核与整改（CAPA）、质量成本（COQ）、质量指标管理、质量智能体</td></tr><tr><td class="sys" rowspan="2"><strong>质量成本（COQ）小应用</strong><small>沈宁 · 深圳公司</small></td><td><code>COQ_SUMMARY_GET</code><small>质量成本结构与占比查询</small></td><td class="desc">按期间返回质量成本总额、四类结构金额与占营收比，供指标管理与经营分析引用。</td><td class="cons">质量指标管理、合规与风险管理、质量智能体</td></tr><tr><td><code>COQ_FAILURE_EVENT_LIST</code><small>失败成本事件查询</small></td><td class="desc">查询内部/外部失败成本对应的具体事件（重采、复检、报废、投诉赔付等）及关联整改单。</td><td class="cons">审核与整改（CAPA）、供应商与物料质量、标本运输质量、质量智能体</td></tr><tr><td class="sys" rowspan="3"><strong>质量指标管理小应用</strong><small>苏芮 · 集团质量管理部</small></td><td><code>QUALITY_INDICATOR_VALUE_GET</code><small>质量指标值查询</small></td><td class="desc">按指标编码与期间返回指标值、目标值、达标状态，供其他小应用引用集团统一口径的指标结果。</td><td class="cons">合规与风险管理、质量体系与计划、质量智能体、AI/IT 服务与信息资源、职业健康安全</td></tr><tr><td><code>INDICATOR_CATALOG_GET</code><small>指标字典与口径查询</small></td><td class="desc">返回指标编码、定义、计算公式、数据来源与归口负责人，统一各小应用的指标口径。</td><td class="cons">质量体系与计划、质量智能体、室间质评与集团比对、合规与风险管理</td></tr><tr><td><code>INDICATOR_ALERT_SUBSCRIBE</code><small>指标预警事件订阅</small></td><td class="desc">其他小应用可订阅指定指标的阈值预警事件，由指标管理小应用在判定越限时通过平台网关推送。</td><td class="cons">质量智能体、质量体系与计划、合规与风险管理、审核与整改（CAPA）</td></tr><tr><td class="sys" rowspan="2"><strong>合规与风险管理小应用</strong><small>唐悦 · 集团质量管理部</small></td><td><code>COMPLIANCE_OBLIGATION_GET</code><small>合规义务与条款清单</small></td><td class="desc">返回 CNAS/ISO 15189、行业规范与内部制度对质控活动的合规义务及映射条款，供审核与体系应用引用。</td><td class="cons">审核与整改（CAPA）、质量体系与计划、室间质评与集团比对</td></tr><tr><td><code>RISK_ASSESSMENT_GET</code><small>风险评估结果查询</small></td><td class="desc">返回质量风险和合规风险评估的风险等级、发生可能度、严重度与缓释措施。</td><td class="cons">质量体系与计划、质量指标管理、质量智能体</td></tr><tr><td class="sys" rowspan="2"><strong>质量体系与计划小应用</strong><small>唐悦 · 集团质量管理部</small></td><td><code>QUALITY_PLAN_TARGET_GET</code><small>年度质量目标与计划查询</small></td><td class="desc">返回年度质量目标、关键指标目标值、责任人与当前进度，供指标管理对齐与考核引用。</td><td class="cons">质量指标管理、合规与风险管理、室间质评与集团比对</td></tr><tr><td><code>DOCUMENT_CONTROL_STATUS_GET</code><small>受控文件与换版状态查询</small></td><td class="desc">返回受控文件现行版本、换版进度与复审状态，供体系与审计类应用引用文件受控证据。</td><td class="cons">合规与风险管理、审核与整改（CAPA）、AI/IT 服务与信息资源</td></tr><tr><td class="sys" rowspan="2"><strong>质量智能体小应用</strong><small>程澄 · 集团质量管理部</small></td><td><code>QC_INSIGHT_GET</code><small>质控归因洞察查询</small></td><td class="desc">返回智能体对质控异常、指标恶化与整改趋势的归因结论、证据链与置信度，供业务小应用直接引用结论。</td><td class="cons">质量指标管理、审核与整改（CAPA）、PBRT QC 与预警拦截、点检与抽检</td></tr><tr><td><code>QC_AGENT_INVOKE</code><small>质控问答与分智能体调用</small></td><td class="desc">统一入口调用质控智能体的问答、报告生成与分智能体编排能力，入参中的敏感字段由网关按规则脱敏。</td><td class="cons">合规与风险管理、质量体系与计划、质量成本（COQ）、室间质评与集团比对</td></tr><tr><td class="sys" rowspan="2"><strong>研发与方法验证小应用</strong><small>陆遥 · 深圳公司</small></td><td><code>METHOD_VERIFICATION_RESULT_GET</code><small>方法验证结论与性能指标</small></td><td class="desc">返回方法/项目的验证结论、精密度、正确度与线性范围等性能指标，供 PBRT 靶值与室间质评比对引用。</td><td class="cons">PBRT QC 与预警拦截、室间质评与集团比对、质量指标管理</td></tr><tr><td><code>METHOD_REVERIFY_DUE_LIST</code><small>验证到期与复验清单</small></td><td class="desc">返回即将到期或已到期的验证项目清单，用于年度质量计划复验排期与体系检查。</td><td class="cons">质量体系与计划、室间质评与集团比对、PBRT QC 与预警拦截</td></tr><tr><td class="sys" rowspan="2"><strong>供应商与物料质量小应用</strong><small>陈昱 · 四川公司</small></td><td><code>SUPPLIER_QUALITY_SCORE_GET</code><small>供应商质量评分查询</small></td><td class="desc">返回供应商质量评分、批次合格率、投诉次数与等级，供 COQ 与指标管理引用。</td><td class="cons">质量成本（COQ）、质量指标管理、质量体系与计划</td></tr><tr><td><code>MATERIAL_QUALITY_EVENT_GET</code><small>物料质量事件查询</small></td><td class="desc">返回质控品/试剂/耗材的质量问题事件（不良批次、到货破损、性能不达标）及处置状态。</td><td class="cons">审核与整改（CAPA）、点检与抽检、标本运输质量</td></tr><tr><td class="sys" rowspan="2"><strong>标本运输质量小应用</strong><small>邓琳 · 广州公司</small></td><td><code>TRANSPORT_QUALITY_STAT_GET</code><small>运输质量指标查询</small></td><td class="desc">返回运单数、破损/不合格率、温控偏差率与准时率等运输质量指标，供 COQ 与指标管理引用。</td><td class="cons">质量成本（COQ）、质量指标管理、质量体系与计划</td></tr><tr><td><code>TRANSPORT_EXCEPTION_GET</code><small>运输异常与温控偏差事件</small></td><td class="desc">返回运输破损、温控偏差、超时与交接不符等异常事件明细及关联整改单。</td><td class="cons">审核与整改（CAPA）、供应商与物料质量、质量成本（COQ）</td></tr><tr><td class="sys" rowspan="2"><strong>PBRT QC 与预警拦截小应用</strong><small>何斯 · 广州公司</small></td><td><code>PBRT_ALERT_GET</code><small>实时质控预警查询</small></td><td class="desc">返回基于患者数据的 PBRT 质控实时预警（规则、测值、限值、级别与处置状态），供点检与整改类应用联动。</td><td class="cons">点检与抽检、质量指标管理、质量智能体、审核与整改（CAPA）</td></tr><tr><td><code>PBRT_MODEL_STATUS_GET</code><small>PBRT 模型与靶值状态查询</small></td><td class="desc">返回 PBRT 模型版本、靶值、控制限、样本量与最近训练时间，供方法验证与室间质评比对引用。</td><td class="cons">研发与方法验证、室间质评与集团比对、质量指标管理</td></tr><tr><td class="sys" rowspan="2"><strong>室间质评与集团比对小应用</strong><small>顾言 · 集团质量管理部</small></td><td><code>EQA_GAP_GET</code><small>室间质评离群与差距项目</small></td><td class="desc">返回室间质评中离群或成绩偏低的项目、得分、同组均值与偏差结论，供整改与方法验证联动。</td><td class="cons">质量指标管理、研发与方法验证、审核与整改（CAPA）</td></tr><tr><td><code>PEER_COMPARE_RESULT_GET</code><small>集团比对结果查询</small></td><td class="desc">返回集团内实验室间比对结果（同组中位数、偏倚、通过标记），供指标与智能体引用。</td><td class="cons">质量指标管理、质量智能体、点检与抽检</td></tr><tr><td class="sys" rowspan="2"><strong>AI/IT 服务与信息资源小应用</strong><small>程澄 · 集团质量管理部</small></td><td><code>IT_SERVICE_STATUS_GET</code><small>IT 服务与系统可用性查询</small></td><td class="desc">返回质控相关信息系统/服务的可用性、故障次数与当前状态，供合规与指标应用引用 IT 支撑情况。</td><td class="cons">合规与风险管理、质量指标管理、职业健康安全</td></tr><tr><td><code>QC_KNOWLEDGE_SEARCH</code><small>质控知识资源检索</small></td><td class="desc">按关键词检索受控制度、SOP、培训与质控案例库，返回命中条目与摘要（只读检索，不改原始文档）。</td><td class="cons">质量智能体、合规与风险管理、质量体系与计划</td></tr><tr><td class="sys" rowspan="2"><strong>职业健康安全小应用</strong><small>曹阳 · 北京公司</small></td><td><code>EHS_EVENT_GET</code><small>职业健康安全事件查询</small></td><td class="desc">返回实验室职业健康安全事件（暴露、伤害、火灾隐患等）的严重度与处置状态。</td><td class="cons">质量指标管理、审核与整改（CAPA）、合规与风险管理</td></tr><tr><td><code>OCC_HEALTH_SUMMARY_GET</code><small>职业健康体检汇总查询</small></td><td class="desc">返回体检人数、异常/禁忌证人数与复查情况（仅返回脱敏统计口径，不返回个人结论）。</td><td class="cons">质量指标管理、AI/IT 服务与信息资源</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+<script>
+document.getElementById('tabs').addEventListener('click', (e) => {
+  const t = e.target.closest('.tab'); if (!t) return;
+  document.querySelectorAll('.tab').forEach((x) => x.classList.toggle('is-active', x === t));
+  document.querySelectorAll('.panel').forEach((p) => p.classList.toggle('is-active', p.id === 'panel-' + t.dataset.tab));
+});
+</script>
+</body>
+</html>

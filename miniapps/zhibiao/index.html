@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>质量指标管理小应用 · KMQCMP</title>
+<link rel="stylesheet" href="../assets/miniapp.css" />
+</head>
+<body>
+<header class="top">
+  <div class="top-inner">
+    <div class="brand">
+      <span class="glyph">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17a8 8 0 1116 0"/><path d="M12 17l4.2-4.8"/><circle cx="12" cy="17" r="1.2"/><path d="M4 21h16"/></svg>
+      </span>
+      <div>
+        <h1>质量指标管理小应用</h1>
+        <p>集团质量管理部 · 苏芮（质量指标分析师）· v2.0.0 · 入向 5 个接口 · 出向 3 个能力</p>
+      </div>
+    </div>
+    <nav class="tabs" id="tabs">
+      <button class="tab is-active" data-tab="overview">指标总览</button>
+      <button class="tab" data-tab="ki">指标库（KI）</button>
+      <button class="tab" data-tab="alert">预警中心</button>
+      <button class="tab" data-tab="drill">指标下钻</button>
+      <button class="tab" data-tab="api">接口依赖</button>
+    </nav>
+    <a class="back-link" href="/overview/market">← 返回应用广场</a>
+  </div>
+</header>
+
+<main>
+  <!-- ================= 指标总览 ================= -->
+  <section class="panel is-active" id="panel-overview">
+    <div class="kpis">
+      <div class="kpi"><div class="k-label">在管指标</div><div class="k-value">46<small>项</small></div><div class="k-note">覆盖 6 大质量域</div></div>
+      <div class="kpi ok"><div class="k-label">达标</div><div class="k-value">39<small>项</small></div><div class="k-note">综合达标率 84.8%</div></div>
+      <div class="kpi warn"><div class="k-label">预警</div><div class="k-value">5<small>项</small></div><div class="k-note">偏离目标但未触发红线</div></div>
+      <div class="kpi bad"><div class="k-label">未达标</div><div class="k-value">2<small>项</small></div><div class="k-note">已生成预警并派发责任部门</div></div>
+    </div>
+
+    <div class="sec-title">重点指标卡片 <span class="sub">12 月 · 点击「指标下钻」可逐级查看</span></div>
+    <div class="grid c3">
+      <div class="card">
+        <h2 style="margin-bottom:6px">室内质控通过率 <span class="sub">KI-01</span></h2>
+        <div style="display:flex;align-items:baseline;gap:8px"><strong style="font-size:28px">98.6%</strong><span class="tag ok">达标</span></div>
+        <p class="note" style="margin-top:6px">目标 ≥ 98% · 责任：质量管理部 · 月度更新</p>
+      </div>
+      <div class="card">
+        <h2 style="margin-bottom:6px">标本不合格率 <span class="sub">KI-02</span></h2>
+        <div style="display:flex;align-items:baseline;gap:8px"><strong style="font-size:28px">1.42%</strong><span class="tag ok">达标</span></div>
+        <p class="note" style="margin-top:6px">目标 ≤ 1.5% · 责任：质量管理部 · 月度更新</p>
+      </div>
+      <div class="card">
+        <h2 style="margin-bottom:6px">室间质评合格率 <span class="sub">KI-03</span></h2>
+        <div style="display:flex;align-items:baseline;gap:8px"><strong style="font-size:28px">96.4%</strong><span class="tag ok">达标</span></div>
+        <p class="note" style="margin-top:6px">目标 ≥ 95% · 责任：质量管理部 · 季度更新</p>
+      </div>
+      <div class="card">
+        <h2 style="margin-bottom:6px">Sigma ≥ 4 项目占比 <span class="sub">KI-04</span></h2>
+        <div style="display:flex;align-items:baseline;gap:8px"><strong style="font-size:28px">88.2%</strong><span class="tag warn">预警</span></div>
+        <p class="note" style="margin-top:6px">目标 ≥ 90% · 责任：质量管理部 · 月度更新</p>
+      </div>
+      <div class="card">
+        <h2 style="margin-bottom:6px">整改按期关闭率 <span class="sub">KI-05</span></h2>
+        <div style="display:flex;align-items:baseline;gap:8px"><strong style="font-size:28px">92.0%</strong><span class="tag warn">预警</span></div>
+        <p class="note" style="margin-top:6px">目标 ≥ 95% · 责任：质量管理部 · 月度更新</p>
+      </div>
+      <div class="card">
+        <h2 style="margin-bottom:6px">报告 TAT 达标率 <span class="sub">KI-06</span></h2>
+        <div style="display:flex;align-items:baseline;gap:8px"><strong style="font-size:28px">94.6%</strong><span class="tag bad">未达标</span></div>
+        <p class="note" style="margin-top:6px">目标 ≥ 96% · 责任：运营管理部 · 周度更新</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 指标库 ================= -->
+  <section class="panel" id="panel-ki">
+    <div class="card">
+      <h2>指标库（KI） <span class="sub">口径、目标值、责任人与更新频率统一配置</span></h2>
+      <div class="tbl-wrap">
+        <table class="tbl">
+          <thead>
+            <tr><th>编码</th><th>指标名称</th><th>口径</th><th>目标值</th><th>责任部门</th><th>更新频率</th><th class="num">本月值</th><th>状态</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="nowrap">KI-01</td><td>室内质控通过率</td><td>在控质控结果数 / 全部质控结果数</td><td class="nowrap">≥ 98%</td><td>质量管理部</td><td>月度</td><td class="num">98.6%</td><td><span class="tag ok">达标</span></td></tr>
+            <tr><td class="nowrap">KI-02</td><td>标本不合格率</td><td>不合格标本数 / 标本总数</td><td class="nowrap">≤ 1.5%</td><td>质量管理部</td><td>月度</td><td class="num">1.42%</td><td><span class="tag ok">达标</span></td></tr>
+            <tr><td class="nowrap">KI-03</td><td>室间质评合格率</td><td>合格项目数 / 参评项目数</td><td class="nowrap">≥ 95%</td><td>质量管理部</td><td>季度</td><td class="num">96.4%</td><td><span class="tag ok">达标</span></td></tr>
+            <tr><td class="nowrap">KI-04</td><td>Sigma ≥ 4 项目占比</td><td>Sigma ≥ 4 项目数 / 开展项目数</td><td class="nowrap">≥ 90%</td><td>质量管理部</td><td>月度</td><td class="num">88.2%</td><td><span class="tag warn">预警</span></td></tr>
+            <tr><td class="nowrap">KI-05</td><td>整改按期关闭率</td><td>按期关闭整改项 / 应关闭整改项</td><td class="nowrap">≥ 95%</td><td>质量管理部</td><td>月度</td><td class="num">92.0%</td><td><span class="tag warn">预警</span></td></tr>
+            <tr><td class="nowrap">KI-06</td><td>报告 TAT 达标率</td><td>TAT 达标标本数 / 全部标本数</td><td class="nowrap">≥ 96%</td><td>运营管理部</td><td>周度</td><td class="num">94.6%</td><td><span class="tag bad">未达标</span></td></tr>
+            <tr><td class="nowrap">KI-07</td><td>危急值报告及时率</td><td>及时报告数 / 危急值总数</td><td class="nowrap">≥ 99%</td><td>质量管理部</td><td>月度</td><td class="num">99.2%</td><td><span class="tag ok">达标</span></td></tr>
+            <tr><td class="nowrap">KI-08</td><td>仪器校准按期率</td><td>按期校准设备数 / 应校准设备数</td><td class="nowrap">≥ 98%</td><td>设备保障组</td><td>月度</td><td class="num">98.6%</td><td><span class="tag ok">达标</span></td></tr>
+            <tr><td class="nowrap">KI-09</td><td>人员授权有效率</td><td>有效授权人员数 / 在岗人员数</td><td class="nowrap">= 100%</td><td>人力 / 质量</td><td>月度</td><td class="num">100%</td><td><span class="tag ok">达标</span></td></tr>
+            <tr><td class="nowrap">KI-10</td><td>客户投诉率</td><td>投诉件数 / 报告总数</td><td class="nowrap">≤ 0.02%</td><td>客户服务部</td><td>月度</td><td class="num">0.015%</td><td><span class="tag ok">达标</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note" style="margin-top:10px">共展示 10 项重点指标，完整指标库 46 项；指标值自动取数自室内质控、标本不合格、室间质评、设备校准等接口，手工维护仅限目标值与口径说明。</p>
+    </div>
+  </section>
+
+  <!-- ================= 预警中心 ================= -->
+  <section class="panel" id="panel-alert">
+    <div class="card">
+      <h2>预警中心 <span class="sub">4 条待处置 · 按严重程度排序</span></h2>
+      <div class="insight amber">
+        <strong><span class="tag bad">高危</span> KI-04 Sigma ≥ 4 项目占比 88.2%，低于目标 1.8 个百分点</strong>
+        <p>涉及 6 个项目：肌钙蛋白 I、糖化血红蛋白、甲胎蛋白等；建议与「点检与抽检小应用」联动，对低于 4 的项目开展仪器间比对与质控频率加密。</p>
+      </div>
+      <div class="insight amber">
+        <strong><span class="tag warn">中</span> KI-05 整改按期关闭率 92.0%，低于目标 3 个百分点</strong>
+        <p>2 项整改逾期，其中 NC-2026-014（严重不符合）已超期 4 天未验证关闭，直接来自「审核与整改（CAPA）小应用」。</p>
+      </div>
+      <div class="insight amber">
+        <strong><span class="tag warn">中</span> 临床免疫专业组 12 月室内质控通过率 95.2%，连续 2 个月下降</strong>
+        <p>11 月 96.1% → 12 月 95.2%，主要失分在糖化血红蛋白（批号切换后偏移）。</p>
+      </div>
+      <div class="insight">
+        <strong><span class="tag teal">提示</span> 糖化血红蛋白 CV 2.1%，接近上限 2.5%</strong>
+        <p>建议 1 月重点关注室内质控 CV 趋势，必要时开展方法学验证与人员培训。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 指标下钻 ================= -->
+  <section class="panel" id="panel-drill">
+    <div class="card">
+      <h2>指标下钻 <span class="sub">集团 → 子公司 → 实验室 → 专业组</span></h2>
+      <div class="chips" id="drill-chips">
+        <button class="chip is-active" data-level="group">集团</button>
+        <button class="chip" data-level="region">广东大区</button>
+        <button class="chip" data-level="lab">实验室</button>
+      </div>
+      <div class="tbl-wrap">
+        <table class="tbl" id="drill-table">
+          <thead>
+            <tr><th>组织 / 实验室</th><th class="num">室内质控通过率</th><th class="num">标本不合格率</th><th class="num">TAT 达标率</th><th>综合状态</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>集团合计（32 家子公司）</td><td class="num">98.6%</td><td class="num">1.42%</td><td class="num">94.6%</td><td><span class="tag warn">预警</span></td></tr>
+            <tr><td>广东大区（6 家）</td><td class="num">98.4%</td><td class="num">1.45%</td><td class="num">94.1%</td><td><span class="tag warn">预警</span></td></tr>
+            <tr class="clickable" data-lab="广州中心实验室"><td>广州中心实验室</td><td class="num">98.9%</td><td class="num">1.38%</td><td class="num">95.8%</td><td><span class="tag ok">达标</span></td></tr>
+            <tr class="clickable" data-lab="深圳中心实验室"><td>深圳中心实验室</td><td class="num">97.8%</td><td class="num">1.61%</td><td class="num">93.2%</td><td><span class="tag warn">预警</span></td></tr>
+            <tr class="clickable" data-lab="四川中心实验室"><td>四川中心实验室</td><td class="num">98.4%</td><td class="num">1.45%</td><td class="num">94.9%</td><td><span class="tag ok">达标</span></td></tr>
+            <tr class="clickable" data-lab="北京中心实验室"><td>北京中心实验室</td><td class="num">98.7%</td><td class="num">1.39%</td><td class="num">96.1%</td><td><span class="tag ok">达标</span></td></tr>
+            <tr class="clickable" data-lab="天津中心实验室"><td>天津中心实验室</td><td class="num">98.1%</td><td class="num">1.52%</td><td class="num">93.8%</td><td><span class="tag warn">预警</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note" style="margin-top:10px" id="drill-hint">点击任意实验室行可下钻到专业组明细（示例：广州中心实验室 › 临床生化 / 临床免疫 / 临床血液）。</p>
+    </div>
+  </section>
+
+  <!-- ================= 接口依赖 ================= -->
+  <section class="panel" id="panel-api">
+    <div class="kpis">
+      <div class="kpi"><div class="k-label">入向接口（调用外部系统）</div><div class="k-value">5<small>个</small></div><div class="k-note">指标仓库 · EQAS · 主数据 · LIS · 设备</div></div>
+      <div class="kpi ok"><div class="k-label">出向能力接口（开放给平台）</div><div class="k-value">3<small>个</small></div><div class="k-note">指标值、字典口径、预警订阅</div></div>
+      <div class="kpi"><div class="k-label">出向接口本月被调用</div><div class="k-value">3.2 万<small>次</small></div><div class="k-note">指标值 2.24 万 · 口径 0.73 万 · 订阅 0.19 万</div></div>
+      <div class="kpi warn"><div class="k-label">今日网关调用</div><div class="k-value">4,120<small>次</small></div><div class="k-note">成功率 99.98% · 平均 48 ms</div></div>
+    </div>
+
+    <div class="card" style="margin-bottom:14px">
+      <h2>我调用的数据接口（入向） <span class="sub">经平台网关代理访问，不直连生产系统 · 按最小范围授权</span></h2>
+      <div class="tbl-wrap">
+        <table class="tbl">
+          <thead>
+            <tr><th>接口</th><th>来源系统</th><th>在本小应用里的用途</th><th>授权范围</th><th>状态</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="nowrap"><code class="iface">QC_MONTHLY_METRICS</code><small>质控指标月度汇总</small></td><td class="nowrap">集团质量指标仓库</td><td class="iface-purpose">质控类指标值计算</td><td class="nowrap">集团 · 全部实验室</td><td><span class="tag ok">已授权</span></td></tr>
+            <tr><td class="nowrap"><code class="iface">EQA_RESULT_QUERY</code><small>室间质评成绩查询</small></td><td class="nowrap">EQAS 室间质评系统</td><td class="iface-purpose">室间质评合格率指标</td><td class="nowrap">集团 · 全部实验室</td><td><span class="tag ok">已授权</span></td></tr>
+            <tr><td class="nowrap"><code class="iface">LAB_SCOPE_LIST</code><small>实验室与专业组目录</small></td><td class="nowrap">集团主数据平台</td><td class="iface-purpose">指标下钻维度（集团→大区→实验室）</td><td class="nowrap">集团 · 全部实验室</td><td><span class="tag ok">已授权</span></td></tr>
+            <tr><td class="nowrap"><code class="iface">SAMPLE_VOLUME_GET</code><small>检验标本量与业务量统计</small></td><td class="nowrap">LIS 检验前模块</td><td class="iface-purpose">率类指标统一分母</td><td class="nowrap">集团 · 全部实验室</td><td><span class="tag ok">已授权</span></td></tr>
+            <tr><td class="nowrap"><code class="iface">CALIBRATION_DUE_LIST</code><small>设备校准到期清单</small></td><td class="nowrap">设备管理平台</td><td class="iface-purpose">设备校准合格率指标</td><td class="nowrap">集团 · 全部实验室</td><td><span class="tag ok">已授权</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note" style="margin-top:10px">指标口径与公式在本小应用内维护；其他小应用一律通过出向接口取指标值，避免各处口径不一。</p>
+    </div>
+
+    <div class="grid c2">
+      <div class="card">
+        <h2>我提供的能力接口（出向） <span class="sub">其他小应用经网关按授权调用</span></h2>
+        <div class="tbl-wrap">
+          <table class="tbl">
+            <thead>
+              <tr><th>能力接口</th><th>开放的能力</th><th>消费小应用</th><th>敏感度</th><th class="num">月调用</th></tr>
+            </thead>
+            <tbody>
+            <tr><td class="nowrap"><code class="iface">QUALITY_INDICATOR_VALUE_GET</code><small>质量指标值查询</small></td><td class="iface-desc">按编码与期间返回指标值、目标值、达标状态</td><td class="iface-cons">合规与风险管理、质量体系与计划、质量智能体、AI/IT 服务与信息资源、职业健康安全</td><td><span class="tag warn">中敏</span></td><td class="num">22,400</td></tr>
+            <tr><td class="nowrap"><code class="iface">INDICATOR_CATALOG_GET</code><small>指标字典与口径查询</small></td><td class="iface-desc">返回指标定义、公式、来源与归口负责人</td><td class="iface-cons">质量体系与计划、质量智能体、室间质评与集团比对、合规与风险管理</td><td><span class="tag ok">低敏</span></td><td class="num">7,300</td></tr>
+            <tr><td class="nowrap"><code class="iface">INDICATOR_ALERT_SUBSCRIBE</code><small>指标预警事件订阅</small></td><td class="iface-desc">订阅指标阈值预警，越限时经网关推送事件</td><td class="iface-cons">质量智能体、质量体系与计划、合规与风险管理、审核与整改（CAPA）</td><td><span class="tag warn">中敏</span></td><td class="num">1,900</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note" style="margin-top:10px">指标定义、口径公式、达标判定与预警阈值全在本小应用内；出向接口是「取数 / 订阅」通道，不开放指标计算逻辑。</p>
+      </div>
+      <div class="card">
+        <h2>接口治理说明 <span class="sub">平台只做连接与治理</span></h2>
+        <div class="insight">
+          <strong>核心规则与闭环逻辑在本小应用</strong>
+          <p>业务规则、判定算法、闭环流程与数据模型都由本小应用自持；出向接口只读返回产出的结论、事件与统计结果，不复制逻辑。</p>
+        </div>
+        <div class="insight">
+          <strong>入向不直连、出向走网关</strong>
+          <p>入向数据由平台网关代理并脱敏；出向能力经网关鉴权与限流。一应用一授权，到期自动回收，调用全量留痕。</p>
+        </div>
+        <div class="insight amber">
+          <strong>敏感字段默认脱敏</strong>
+          <p>人员、金额等敏感字段按审批范围返回脱敏值；原始值不落开发环境，默认不进入大模型上下文。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+// ---------- Tab ----------
+document.getElementById('tabs').addEventListener('click', (e) => {
+  const t = e.target.closest('.tab'); if (!t) return;
+  document.querySelectorAll('.tab').forEach((x) => x.classList.toggle('is-active', x === t));
+  document.querySelectorAll('.panel').forEach((p) => p.classList.toggle('is-active', p.id === 'panel-' + t.dataset.tab));
+});
+
+// ---------- 下钻提示 ----------
+const hint = document.getElementById('drill-hint');
+document.querySelectorAll('#drill-table tbody tr.clickable').forEach((tr) => {
+  tr.addEventListener('click', () => {
+    document.querySelectorAll('#drill-table tbody tr').forEach((x) => x.classList.remove('is-selected'));
+    tr.classList.add('is-selected');
+    hint.textContent = `已选择「${tr.dataset.lab}」：可继续下钻到 临床生化 / 临床免疫 / 临床血液 / 临床分子 专业组，再下钻到检验项目（CV、Sigma、通过率）。`;
+  });
+});
+document.getElementById('drill-chips').addEventListener('click', (e) => {
+  const c = e.target.closest('.chip'); if (!c) return;
+  document.querySelectorAll('#drill-chips .chip').forEach((x) => x.classList.toggle('is-active', x === c));
+});
+</script>
+</body>
+</html>

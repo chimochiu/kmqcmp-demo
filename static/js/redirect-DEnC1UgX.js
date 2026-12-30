@@ -1,0 +1,1 @@
+import{bp as a,br as c,W as n,V as p}from"./vendor-CFeeyHPm.js";const i={__name:"index",setup(u){const e=a(),t=c(),{params:r,query:o}=e,{path:s}=r;return t.replace({path:"/"+s,query:o}),(_,m)=>(p(),n("div"))}};export{i as default};
